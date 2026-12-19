@@ -1,24 +1,96 @@
-# M3 全图语义/车道分割（骨架）
+# M3 lane-line observation. The module owns per-sequence temporal state.
 module: M3
-name: 语义与车道分割
-status: planned
+name: 车道线提取与保持（作业4）
+status: implemented
 
 impl:
-  candidate: pidnet_s              # 尚未实现或取得权重
+  detector: polar_rcnn_dla34
+  backbone: dla34
+  nms_free: true
 
 io:
-  inputs: [ImageVariantSet]        # I3
-  outputs: [SegmentationMap]       # I7
+  inputs: [ImageVariantSet, RGB-HWC, DetectionSet-optional, TrackSet-optional]
+  outputs: [SegmentationMap, LaneObservation]
 
-# 待填（阶段五）：分割实现与规模、类别模式、源帧对齐、边界与细长结构评价口径
 params:
-  scope: full_frame
+  scope: ego_lane_markings
   frequency: every_frame
-  class_schema: null               # 待填：类别模式引用（禁止按编号猜语义）
-  input_resolution: null
-  output_alignment: source_frame   # 输出必须回到输入帧坐标，供 M4/M5 对齐
-  allow_temporal_smoothing: false  # 第一版不跨帧修补；启用时需显式记录窗口
-  report_lane_f1: true             # 车道标线作为类别子集，需要时单独报告
-  boundary_metric: null
+  class_schema_ref: configs/m3_segmentation.yaml#params.class_schema
+  class_schema:
+    0: background
+    1: lane_marking_band
+  input_resolution: [800, 320]
+  source_image_policy: raw
+  output_alignment: source_frame
+  output_mask_width_at_1920: 30
+  allow_temporal_smoothing: false
+  default_frame_rate: 10.0
+  artifact_root: outputs/assignment-4/artifacts
 
-producer_ref: null
+  opencv:
+    top_y: 0.58
+    bottom_y: 0.95
+    top_half_width: 0.08
+    bottom_left: 0.04
+    bottom_right: 0.96
+    warp_half_width: 0.28
+    windows: 9
+    margin_fraction: 0.06
+    minimum_pixels: 80
+    minimum_active_windows: 4
+    white_lightness: 150
+    white_saturation: 120
+    yellow_hue_low: 12
+    yellow_hue_high: 42
+    yellow_saturation: 55
+    gradient_floor: 24.0
+
+  model:
+    source_root: ~/.cache/2dups/PolarRCNN/7cc0c094ebd187992ab475d93baf4a4469ffdddc
+    checkpoint: ~/.cache/2dups/polarrcnn_culane_dla34.pth
+    device: auto
+    input_width: 800
+    input_height: 320
+    virtual_width: 1640
+    virtual_height: 590
+    cut_height: 270
+    score_threshold: 0.46
+
+  vehicle_class_refs:
+    - bdd100k.car
+    - bdd100k.truck
+    - bdd100k.bus
+    - coco.car
+    - coco.truck
+    - coco.bus
+    - vehicle.car
+
+  temporal:
+    rows: 31
+    road_y_min: 0.60
+    road_y_max: 0.90
+    reference_y: 0.80
+    minimum_coverage: 0.45
+    min_width_ratio: 0.12
+    max_width_ratio: 0.75
+    min_pair_quality: 0.65
+    min_pair_margin: 0.10
+    jump_center_widths: 0.20
+    jump_width_fraction: 0.25
+    max_history_s: 0.30
+    recover_frames: 2
+    straight_tau_s: 0.15
+    curve_tau_s: 0.07
+    curve_threshold_per_width: 0.20
+    alert_right_widths: 0.20
+    alert_left_widths: -0.20
+    alert_clear_widths: 0.15
+    alert_hold_s: 0.30
+    alert_clear_s: 0.50
+    support_drop: 0.30
+    vehicle_overlap_threshold: 0.35
+    curve_support_rows: 12
+    heading_support_rows: 6
+
+producer_ref: m3.polar_rcnn_dla34
+config_ref: configs/m3_segmentation.yaml
