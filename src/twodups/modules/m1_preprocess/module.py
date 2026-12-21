@@ -54,6 +54,11 @@ class M1Preprocess:
         if self.config.get("impl", {}).get("rectification") != "deferred":
             raise ValueError("M1 first pass cannot enable rectification without a calibration schema")
         self.params = self.config["params"]
+        self.variant_policy = self.params.get("variant_policy", "quality_gate")
+        if self.variant_policy not in {"quality_gate", "raw"}:
+            raise ValueError(
+                "M1 variant_policy must be 'quality_gate' or 'raw', "
+                f"got {self.variant_policy!r}")
         normalize = self.params.get("normalize", {})
         if (not self.params.get("preserve_raw") or normalize.get("color_space") != "RGB" or
                 normalize.get("dtype") != "uint8" or normalize.get("resize") is not None):
@@ -117,7 +122,7 @@ class M1Preprocess:
                 flags.append(name)
 
         current_id = "raw"
-        if noisy and not blurry:
+        if noisy and not blurry and self.variant_policy != "raw":
             denoise_params = self.params["denoise"]
             try:
                 denoised = denoise(images[current_id], **denoise_params)
@@ -140,9 +145,10 @@ class M1Preprocess:
                 reasons.append("denoising_failed_fallback")
         else:
             operations.append({"operation": "denoising", "status": "skipped",
-                               "reason": "blur_gate" if noisy else "noise_below_threshold"})
+                               "reason": ("variant_policy_raw" if self.variant_policy == "raw"
+                                          else "blur_gate" if noisy else "noise_below_threshold")})
 
-        if low:
+        if low and self.variant_policy != "raw":
             lowlight = self.params["lowlight"]
             clip_limit = float(lowlight["clahe"]["clip_limit"])
             if blurry:
@@ -180,10 +186,12 @@ class M1Preprocess:
                 reasons.append("enhancement_failed_fallback")
         else:
             operations.append({"operation": "lowlight_enhancement", "status": "skipped",
-                               "reason": "low_light_gate_not_met"})
+                               "reason": ("variant_policy_raw" if self.variant_policy == "raw"
+                                          else "low_light_gate_not_met")})
 
         if current_id == "raw":
-            reasons.append("use_raw_no_accepted_processing")
+            reasons.append("variant_policy_raw" if self.variant_policy == "raw"
+                           else "use_raw_no_accepted_processing")
         variant_set = ImageVariantSet(
             frame_id=metadata.frame_id, sequence_id=sequence_id, variants=variants,
             default_variant=current_id, image_size=metadata.image_size,

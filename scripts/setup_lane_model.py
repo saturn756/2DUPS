@@ -1,23 +1,21 @@
-"""Install pinned Polar R-CNN source and CULane DLA34 weights into the user cache."""
+"""Install pinned Polar R-CNN source and DLA34 weights under checkpoints/."""
 from __future__ import annotations
 
 import argparse
 import hashlib
-import os
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import zipfile
 
+import yaml
+
 COMMIT = "7cc0c094ebd187992ab475d93baf4a4469ffdddc"
 ARCHIVE_URL = f"https://codeload.github.com/ShqWW/PolarRCNN/zip/{COMMIT}"
-WEIGHT_URL = (
-    "https://github.com/ShqWW/PolarRCNN/releases/download/v0.0/"
-    "polarrcnn_culane_dla34.pth"
-)
-WEIGHT_SIZE = 64_651_308
-CACHE = Path.home() / ".cache" / "2dups"
+WEIGHT_BASE = "https://github.com/ShqWW/PolarRCNN/releases/download/v0.0"
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "checkpoints" / "m3_segmentation"
 SOURCE = CACHE / "PolarRCNN" / COMMIT
 
 
@@ -119,18 +117,26 @@ def install_nms_free_shim() -> None:
         encoding="utf-8")
 
 
-def install_weight() -> None:
-    target = CACHE / "polarrcnn_culane_dla34.pth"
-    if not target.is_file() or target.stat().st_size != WEIGHT_SIZE:
-        download(WEIGHT_URL, target, expected_size=WEIGHT_SIZE)
+def install_weight(dataset: str) -> None:
+    filename = "m3_segmentation_llamas.yaml" if dataset == "llamas" else "m3_segmentation.yaml"
+    config = yaml.safe_load((ROOT / "configs" / filename).read_text(encoding="utf-8"))
+    model = config["params"]["model"]
+    target = ROOT / model["checkpoint"]
+    size = model["checkpoint_size"]
+    if not target.is_file() or target.stat().st_size != size:
+        download(f"{WEIGHT_BASE}/{target.name}", target, expected_size=size)
     digest = sha256(target)
-    (CACHE / "polarrcnn_culane_dla34.pth.sha256").write_text(
+    if digest != model["checkpoint_sha256"]:
+        raise RuntimeError(f"SHA-256 mismatch for {target.name}")
+    target.with_suffix(".pth.sha256").write_text(
         f"{digest}  {target.name}\n", encoding="utf-8")
+    print(f"Polar R-CNN checkpoint {target}")
     print(f"Weight SHA-256 {digest}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=("culane", "llamas"), default="culane")
     parser.add_argument("--source-only", action="store_true",
                         help="download the pinned source and NMS-free shim without weights")
     args = parser.parse_args()
@@ -138,10 +144,8 @@ def main() -> None:
     install_source()
     install_nms_free_shim()
     if not args.source_only:
-        install_weight()
+        install_weight(args.dataset)
     print(f"Polar R-CNN source {SOURCE}")
-    if not args.source_only:
-        print(f"Polar R-CNN checkpoint {CACHE / 'polarrcnn_culane_dla34.pth'}")
 
 
 if __name__ == "__main__":

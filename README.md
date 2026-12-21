@@ -9,7 +9,7 @@
 - M0：BDD100K 五段视频流式解码、KITTI Road 单图与标定接入可用；KITTI 当前只通过合成数据测试，其他数据集适配器待补齐。
 - M1：RGB 校验、质量评价、去噪和 CLAHE 低照度增强可用，阈值仍是初始值。
 - M2：官方 YOLO11n 检测适配器可用，已在一台服务器验证真实 GPU 推理，未做精度评测。
-- M3：语义/车道分割接口和配置骨架已建立，算法待接入。
+- M3：OpenCV 与 Polar R-CNN DLA34 车道线方案、H 层和 I7 输出可用；新增 BDD100K M0→M1→M2→M3 集成运行入口。
 - M4：已接入 Ultralytics BoT-SORT 稳定配置及 ByteTrack 基线，输出 I6；支持背景运动补偿、车辆细类稳定与丢失恢复，尚未进行正式跟踪评测。
 - M5、E：接口和配置骨架已建立，算法和指标实现待补齐。
 
@@ -53,6 +53,23 @@ python scripts/run_m2_detection.py --sample-id 359ce11c-e2f58b33 --start-frame 3
 ```
 
 第二条命令输出 I5 JSON，用于检查真实检测框和接口对齐，不计算准确率。`python scripts/run_pipeline.py --module-config configs/m2_detection.yaml --dry-run` 只解析配置。
+
+## 作业 4 车道线提取与保持
+
+[H 层交付清单](docs/methods/15_作业4_H层交付清单.md) · [运行说明](docs/methods/13_作业4_H层实现与运行说明.md) · [VIL-100 实验报告](docs/methods/14_作业4_实验与结果.md)
+
+## M0 → M1 → M2 → M3 车道线集成运行
+
+在 Linux 项目环境、五段 BDD100K 数据和 BDD100K YOLO11s 权重齐备后，在仓库根目录运行：
+
+```bash
+python scripts/setup_lane_model.py
+python scripts/run_m3_bdd100k.py --device cuda:0
+```
+
+默认完整处理 manifest 中的五段视频。运行器将 M1 的默认版本固定为 `raw`，并把同一 I3 及 M2 的 I5 传给 M3；Polar R-CNN 使用 CULane 原始图像训练。每段输出 `lane_overlay.mp4`、I5/I7 JSONL、车道观测和汇总；原始视频、权重和结果均不进 Git。五段视频只有稀疏目标标注，运行结果用于链路检查，不代表正式检测/车道线精度或 M0→M5 全集成。
+
+[BDD100K 集成记录](docs/experiments/11_M3_BDD100K集成运行.md)列出了 CULane 和 LLAMAS 两套权重的复现命令与逐视频状态统计。
 
 ## 检测与稳定跟踪
 

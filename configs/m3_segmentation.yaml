@@ -46,8 +46,11 @@ params:
     gradient_floor: 24.0
 
   model:
-    source_root: ~/.cache/2dups/PolarRCNN/7cc0c094ebd187992ab475d93baf4a4469ffdddc
-    checkpoint: ~/.cache/2dups/polarrcnn_culane_dla34.pth
+    source_root: checkpoints/m3_segmentation/PolarRCNN/7cc0c094ebd187992ab475d93baf4a4469ffdddc
+    checkpoint: checkpoints/m3_segmentation/polarrcnn_culane_dla34.pth
+    checkpoint_size: 64651308
+    checkpoint_sha256: 2f9f7e6618d1bf59142a124b5768e9bbcdb0dedb07ff13baa6012b4a60107e55
+    upstream_config: polarrcnn_culane_dla34.py
     device: auto
     input_width: 800
     input_height: 320

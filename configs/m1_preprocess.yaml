@@ -15,6 +15,7 @@ io:
 
 params:
   preserve_raw: true
+  variant_policy: quality_gate       # quality_gate selects accepted transforms; raw fixes the run to unmodified RGB
   normalize:
     color_space: RGB
     dtype: uint8

@@ -18,6 +18,9 @@ from ..data.bdd100k_loader import BDD100KVideoLoader, LoadedFrame
 from ..modules.m0_data_ingest.module import M0DataIngest
 from ..modules.m1_preprocess.module import M1Preprocess, ProcessedFrame
 from ..modules.m2_detection.module import M2Detection
+from ..modules.m3_segmentation.module import LaneObservation, M3Segmentation
+from ..contracts.i7_segmentation_map import SegmentationMap
+from ..modules.base import ModuleContext, ModuleRun
 
 
 @dataclass
@@ -34,6 +37,16 @@ class DetectionOnlyResult:
     frame: LoadedFrame
     processed: ProcessedFrame
     detections: DetectionSet
+
+
+@dataclass
+class LaneChainResult:
+    """One aligned M0 → M1 → M2 → M3 frame."""
+
+    detection: DetectionOnlyResult
+    segmentation: SegmentationMap
+    observation: LaneObservation
+    module_run: ModuleRun
 
 
 def _iter_detection_frames(
@@ -88,15 +101,71 @@ def iter_m0_m1_m2_chain(
     sample_id: str,
     *,
     start_frame: int = 0,
-    max_frames: int = 1,
+    max_frames: int | None = 1,
 ) -> Iterator[DetectionOnlyResult]:
     """Run the same verified chain through the M0 adapter boundary."""
-    if start_frame < 0 or max_frames <= 0:
+    if start_frame < 0 or (max_frames is not None and max_frames <= 0):
         raise ValueError("start_frame must be non-negative and max_frames positive")
     yield from _iter_detection_frames(
-        ingest.iter_sample(manifest, sample_id, max_frames=start_frame + max_frames),
+        ingest.iter_sample(
+            manifest, sample_id,
+            max_frames=None if max_frames is None else start_frame + max_frames),
         preprocess, detector, start_frame=start_frame,
     )
+
+
+def iter_m0_m1_m2_m3_chain(
+    ingest: M0DataIngest,
+    manifest: DatasetManifest,
+    preprocess: M1Preprocess,
+    detector: M2Detection,
+    lane_extractor: M3Segmentation,
+    lane_context: ModuleContext,
+    sample_id: str,
+    *,
+    start_frame: int = 0,
+    max_frames: int | None = None,
+) -> Iterator[LaneChainResult]:
+    """Run the aligned BDD100K M0 → M1 → M2 → M3 path frame by frame.
+
+    The current Polar R-CNN implementation is trained for raw RGB inputs. A
+    caller must configure M1 with ``params.variant_policy: raw`` so I5 and I7
+    refer to the same I3 variant.
+    """
+    if start_frame < 0 or (max_frames is not None and max_frames <= 0):
+        raise ValueError("start_frame must be non-negative and max_frames positive")
+    for detection_step in iter_m0_m1_m2_chain(
+            ingest, manifest, preprocess, detector, sample_id,
+            start_frame=start_frame, max_frames=max_frames):
+        frame = detection_step.frame
+        processed = detection_step.processed
+        if processed.variants.default_variant != "raw":
+            raise ValueError(
+                "M3 Polar R-CNN requires an aligned raw I3 variant; "
+                "set M1 params.variant_policy to 'raw'")
+        module_run = lane_extractor.run(
+            processed.variants, processed.images_rgb,
+            ctx=lane_context,
+            frame_index=frame.metadata.frame_index,
+            timestamp=frame.metadata.timestamp,
+            quality_report=processed.quality,
+            detections=detection_step.detections,
+        )
+        segmentation = module_run.outputs.get("SegmentationMap")
+        observation = module_run.outputs.get("LaneObservation")
+        if not isinstance(segmentation, SegmentationMap) or not isinstance(
+                observation, LaneObservation):
+            raise TypeError("M3 did not return I7 SegmentationMap and LaneObservation")
+        expected = (processed.variants.sequence_id, processed.variants.frame_id,
+                    processed.variants.default_variant,
+                    processed.variants.coordinate_space)
+        if (segmentation.sequence_id, segmentation.frame_id,
+                segmentation.variant_id, segmentation.coordinate_space) != expected:
+            raise ValueError("M3 I7 is not aligned with the current I3 frame")
+        if (observation.sequence_id, observation.frame_id,
+                observation.variant_id, observation.coordinate_space) != expected:
+            raise ValueError("M3 LaneObservation is not aligned with the current I3 frame")
+        yield LaneChainResult(detection_step, segmentation, observation, module_run)
 
 
 # Compatibility name for callers that used the pre-refactor smoke-test helper.

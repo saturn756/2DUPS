@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import run_assignment_4 as runner
 from twodups.contracts.base import Producer
 from twodups.modules.base import ModuleContext
+from twodups.modules.m3_segmentation.impl_polarrcnn import model_path
 from twodups.modules.m3_segmentation.lane_state import LaneCandidate, lane_geometry
 from twodups.modules.m3_segmentation.module import M3Segmentation
 from twodups.utils.config import load_module
@@ -267,8 +268,8 @@ def run() -> None:
     model_hash = None
     if detector_name == "polar_rcnn_dla34":
         import hashlib
-        model_path = Path(config["params"]["model"]["checkpoint"]).expanduser()
-        model_hash = hashlib.sha256(model_path.read_bytes()).hexdigest()
+        checkpoint = model_path(config["params"]["model"]["checkpoint"])
+        model_hash = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
 
     total = MetricBucket()
     per_sequence: dict[str, MetricBucket] = {}

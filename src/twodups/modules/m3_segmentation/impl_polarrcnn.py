@@ -14,19 +14,35 @@ from typing import Any
 import cv2
 import numpy as np
 
+from ...utils.config import REPO_ROOT, load_module
 
 POLAR_COMMIT = "7cc0c094ebd187992ab475d93baf4a4469ffdddc"
+MODEL_DIR = REPO_ROOT / "checkpoints" / "m3_segmentation"
+
+
+def model_path(path: str | Path) -> Path:
+    """Resolve checked-in paths and reuse a pre-migration installation if present."""
+    target = REPO_ROOT / Path(path).expanduser()
+    if not target.exists() and target.is_relative_to(MODEL_DIR):
+        legacy = Path.home() / ".cache" / "2dups" / target.relative_to(MODEL_DIR)
+        if legacy.exists():
+            return legacy
+    return target
 
 
 class PolarRCNNDLA34:
-    """Small project adapter around the pinned upstream DLA34 CULane model."""
+    """Adapter for the pinned Polar R-CNN DLA34 models."""
 
     def __init__(self, config: dict[str, Any]) -> None:
         import torch
 
         self.torch = torch
-        self.source_root = Path(config["source_root"]).expanduser().resolve()
-        self.checkpoint = Path(config["checkpoint"]).expanduser().resolve()
+        self.source_root = model_path(config["source_root"])
+        self.checkpoint = model_path(config["checkpoint"])
+        self.checkpoint_size = int(config.get("checkpoint_size", 64_651_308))
+        self.checkpoint_sha256 = config.get("checkpoint_sha256")
+        self.upstream_config = Path(config.get(
+            "upstream_config", "polarrcnn_culane_dla34.py")).name
         self.device = str(config.get("device", "auto"))
         self.score_threshold = float(config.get("score_threshold", 0.46))
         self.input_w = int(config.get("input_width", 800))
@@ -46,17 +62,19 @@ class PolarRCNNDLA34:
             raise FileNotFoundError(
                 f"Polar R-CNN checkpoint is missing at {self.checkpoint}; "
                 "run scripts/setup_lane_model.py")
-        expected_size = 64_651_308
-        if self.checkpoint.stat().st_size != expected_size:
+        if self.checkpoint.stat().st_size != self.checkpoint_size:
             raise RuntimeError(
                 f"Polar R-CNN checkpoint has {self.checkpoint.stat().st_size} bytes; "
-                f"expected {expected_size}. Run scripts/setup_lane_model.py")
+                f"expected {self.checkpoint_size}")
         sidecar = self.checkpoint.with_suffix(self.checkpoint.suffix + ".sha256")
         if not sidecar.is_file():
             raise FileNotFoundError(
                 f"checkpoint SHA-256 record is missing at {sidecar}; "
                 "run scripts/setup_lane_model.py")
-        expected_digest = sidecar.read_text(encoding="utf-8").split()[0]
+        sidecar_digest = sidecar.read_text(encoding="utf-8").split()[0]
+        expected_digest = self.checkpoint_sha256 or sidecar_digest
+        if expected_digest != sidecar_digest:
+            raise RuntimeError("configured Polar R-CNN SHA-256 does not match sidecar")
         digest = hashlib.sha256()
         with self.checkpoint.open("rb") as stream:
             for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -83,12 +101,16 @@ class PolarRCNNDLA34:
         torch = self.torch
         # Upstream imports FastNMS during module loading even in its NMS-free mode.
         # Put a raising stub first so inference never compiles or calls the NMS extension.
-        shim = Path.home() / ".cache" / "2dups" / "nmsfree_shim"
+        shim = model_path(MODEL_DIR / "nmsfree_shim")
         if not (shim / "FastNMS" / "fastnms.py").is_file():
             raise FileNotFoundError("NMS-free compatibility shim is missing; run model setup")
         sys.path.insert(0, str(self.source_root))
         sys.path.insert(0, str(shim))
-        config_file = self.source_root / "Config" / "polarrcnn_culane_dla34.py"
+        if not self.upstream_config.startswith("polarrcnn_") or not self.upstream_config.endswith(".py"):
+            raise ValueError("upstream_config must name a Polar R-CNN dataset config")
+        config_file = self.source_root / "Config" / self.upstream_config
+        if not config_file.is_file():
+            raise FileNotFoundError(f"Polar R-CNN config is missing: {config_file}")
         args = argparse.Namespace(
             cfg=str(config_file), gpu_no=0, weight_path=str(self.checkpoint),
             result_path="", view_path="", is_view=0, is_val=0, test_batch_size=1)
@@ -98,7 +120,7 @@ class PolarRCNNDLA34:
                 setattr(args, key, value)
         model_build = importlib.import_module("Models.build")
         model_config = args
-        # The full CULane checkpoint is loaded strictly below; skip a redundant
+        # The full checkpoint is loaded strictly below; skip a redundant
         # ImageNet DLA download during model construction.
         model_config.pretrained = False
         if model_config.backbone != "dla34" or not model_config.is_nmsfree:
@@ -183,15 +205,4 @@ def _pred_lanes_preserve_confidence(self, pred_dict):
 
 
 def default_model_config() -> dict[str, Any]:
-    cache = Path.home() / ".cache" / "2dups"
-    return {
-        "source_root": str(cache / "PolarRCNN" / POLAR_COMMIT),
-        "checkpoint": str(cache / "polarrcnn_culane_dla34.pth"),
-        "device": "auto",
-        "input_width": 800,
-        "input_height": 320,
-        "virtual_width": 1640,
-        "virtual_height": 590,
-        "cut_height": 270,
-        "score_threshold": 0.46,
-    }
+    return load_module(REPO_ROOT / "configs/m3_segmentation.yaml")["params"]["model"]
