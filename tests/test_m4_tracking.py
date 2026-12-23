@@ -116,6 +116,44 @@ def stable():
     return M4Tracking(load_module(REPO_ROOT/"configs/m4_tracking_stable.yaml"))
 
 
+def test_renderer_keeps_identity_private_to_display_state(monkeypatch):
+    t = tracker()
+    for frame in range(3):
+        current = t.update(detections(frame, [CAR]), frame_index=frame)
+    track = replace(current.tracks[0], track_id="seq:track:car:7591")
+    labels = []
+    monkeypatch.setattr(cv2, "putText", lambda image, text, *args: labels.append(text))
+    renderer = TrackRenderer()
+    renderer.draw(np.zeros((100, 100, 3), np.uint8), replace(current, tracks=[track]), 2)
+    assert labels[0] == "car"
+    assert all("7591" not in s and "ID" not in s for s in labels)
+    assert track.track_id in renderer.previous
+
+
+def test_empty_groups_keep_their_clock_after_expiry():
+    t = tracker(buffer=1)
+    t.update(detections(0, [CAR]), frame_index=0)
+    for i in range(1, 9):
+        result = t.update(detections(i), frame_index=i)
+        if i > 1:
+            assert not result.tracks
+    assert t._trackers["car"].frame_id == 9
+    # Already past frame one, so the reappearing object must be confirmed again.
+    assert not t.update(detections(9, [CAR]), frame_index=9).tracks
+    assert t.update(detections(10, [CAR]), frame_index=10).tracks
+
+
+def test_mixed_vehicle_vote_preserves_first_seen_tie_break():
+    from twodups.modules.m4_tracking.module import _Observation
+    obs = _Observation("car")
+    for name, score in [("truck", .5), ("car", .75), ("car", .75), ("truck", .5), ("truck", .5)]:
+        obs.record_label(name, score)
+    assert obs.label == "truck"
+    for _ in range(5):
+        obs.record_label("bus", .7)
+    assert obs.label == "bus"
+
+
 def test_vehicle_class_flip_keeps_id_but_person_stays_separate():
     tracker = stable()
     original = tracker.update(detections(0, [CAR]), frame_index=0).tracks[0]

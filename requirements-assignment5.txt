@@ -1,0 +1,7 @@
+# Add to requirements-lock-linux-py311.txt for Assignment 5 experiments.
+# The video --road-guard profile only needs safetensors in addition to the base lock.
+transformers==4.49.0
+tokenizers==0.21.1
+huggingface-hub==0.29.3
+regex==2024.11.6
+safetensors==0.5.3

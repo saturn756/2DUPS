@@ -195,7 +195,8 @@ def lane_geometry(left: LaneCandidate, right: LaneCandidate,
     lane_width = float(rx0 - lx0)
     center0 = float((lx0 + rx0) / 2)
     offset = float((x0 - center0) / lane_width)
-    ys = np.linspace(0.60 * (height - 1), 0.90 * (height - 1), 31)
+    ys = np.linspace(round(reference_y - .20, 6) * (height - 1),
+                     round(reference_y + .10, 6) * (height - 1), 31)
     lx, rx = _sample_x(left, ys), _sample_x(right, ys)
     valid = np.isfinite(lx) & np.isfinite(rx) & (rx > lx)
     q = (y0 - ys[valid]) / width
@@ -219,17 +220,25 @@ def lane_geometry(left: LaneCandidate, right: LaneCandidate,
             "curvature_proxy_per_width": curvature}
 
 
-def _support_ratio(image_rgb: np.ndarray | None, lane: LaneCandidate,
-                   width: int, height: int) -> float | None:
-    """Estimate local transverse image support without changing a model's detector score."""
-    if image_rgb is None:
-        return None
-    if image_rgb.shape != (height, width, 3) or image_rgb.dtype != np.uint8:
-        return None
-    gray = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2GRAY)
-    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+def _support_ratios(image_rgb: np.ndarray, candidates: Sequence[LaneCandidate],
+                    reference_y: float = .80) -> dict[str, float]:
+    """Share one horizontal derivative over the sampled road band, with a Sobel halo."""
+    if not candidates:
+        return {}
+    height, width = image_rgb.shape[:2]
+    start = max(0, round(round(reference_y-.06, 6) * height) - 1)
+    stop = min(height, round(round(reference_y+.06, 6) * height) + 2)
+    gray = cv2.cvtColor(image_rgb[start:stop], cv2.COLOR_RGB2GRAY)
+    gx = cv2.Sobel(gray, cv2.CV_16S, 1, 0, ksize=3)
+    return {c.lane_id: _support_ratio(gx, start, c, width, height, reference_y) for c in candidates}
+
+
+def _support_ratio(gx: np.ndarray, start: int, lane: LaneCandidate,
+                   width: int, height: int, reference_y: float = .80) -> float:
+    """Estimate local transverse support without changing a model's detector score."""
     points = lane.points
-    local = points[(points[:, 1] >= 0.74 * height) & (points[:, 1] <= 0.86 * height)]
+    local = points[(points[:, 1] >= round(reference_y-.06, 6) * height) &
+                   (points[:, 1] <= round(reference_y+.06, 6) * height)]
     if not len(local):
         return 0.0
     radius = max(2, round(width * 12 / 1280))
@@ -239,16 +248,16 @@ def _support_ratio(image_rgb: np.ndarray | None, lane: LaneCandidate,
         if xi < 0 or xi >= width or yi < 0 or yi >= height:
             continue
         lo, hi = max(0, xi - radius), min(width, xi + radius + 1)
-        if hi > lo and float(np.max(np.abs(gx[yi, lo:hi]))) >= 40.0:
+        if hi > lo and float(np.max(np.abs(gx[yi - start, lo:hi]))) >= 40.0:
             hits += 1
     return hits / len(local)
 
 
 def _overlap_ratio(lane: LaneCandidate, boxes: Sequence[tuple[float, float, float, float]],
-                   height: int) -> float | None:
+                   height: int, reference_y: float = .80) -> float | None:
     if not boxes:
         return 0.0
-    pts = lane.points[lane.points[:, 1] >= 0.74 * height]
+    pts = lane.points[lane.points[:, 1] >= round(reference_y-.06, 6) * height]
     if not len(pts):
         return None
     inside = np.zeros(len(pts), dtype=bool)
@@ -260,7 +269,8 @@ def _overlap_ratio(lane: LaneCandidate, boxes: Sequence[tuple[float, float, floa
 
 def _pair_jump(new: LanePair, old: _TrustedPair, width: int, height: int,
                config: LaneTrackerConfig, dt: float = 0.10) -> tuple[float, float, bool]:
-    ys = np.linspace(0.74 * (height - 1), 0.86 * (height - 1), 9)
+    ys = np.linspace(round(config.reference_y-.06, 6) * (height - 1),
+                     round(config.reference_y+.06, 6) * (height - 1), 9)
     nl, nr = _sample_x(new.left, ys), _sample_x(new.right, ys)
     ol, or_ = _sample_x(old.left, ys), _sample_x(old.right, ys)
     valid = np.isfinite(nl) & np.isfinite(nr) & np.isfinite(ol) & np.isfinite(or_)
@@ -371,8 +381,8 @@ class LaneTracker:
             self._needs_recovery = True
             self._update_alert(None, timestamp, False)
         pair, pair_reason, pair_quality = choose_ego_pair(candidates, width, height, cfg)
-        support = {c.lane_id: _support_ratio(image_rgb, c, width, height) for c in candidates}
-        overlap = {c.lane_id: _overlap_ratio(c, vehicle_boxes, height) for c in candidates}
+        support = _support_ratios(image_rgb, candidates, cfg.reference_y)
+        overlap = {c.lane_id: _overlap_ratio(c, vehicle_boxes, height, cfg.reference_y) for c in candidates}
         brightness = self._quality_values(quality_report)
         light_jump, support_drop = self._scene_changes(timestamp, brightness, support, pair)
         diagnostics: dict[str, Any] = {

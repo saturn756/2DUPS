@@ -12,9 +12,16 @@ io:
   outputs:
   - DetectionSet
 params:
+  traffic_light:
+    min_brightness: 130
+    min_saturation: 56
+    min_pixels: 3
+    min_dominance: 1.65
+    containment: 0.70
   detection:
     scope: full_frame
     frequency: every_frame
+    # Optional engine_precision is written only by scripts/build_yolo_engine.py.
     checkpoint_path: checkpoints/m2_detection/yolo11s-bdd100k/v1/best.pt
     checkpoint_sha256: a4747292648f37f68ab997bea65a36391c41356f35e309a9f3d2eb1d3ea8d8e3
     device: 0

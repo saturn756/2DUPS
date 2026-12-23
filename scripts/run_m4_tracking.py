@@ -57,7 +57,8 @@ def main():
     config_path.write_text(yaml.safe_dump(detector_config,allow_unicode=True,sort_keys=False))
     (output/"tracking.config.yaml").write_text(yaml.safe_dump(tracker.config,allow_unicode=True,sort_keys=False))
     detector = M2Detection(detector_config,config_ref=config_path.relative_to(REPO_ROOT).as_posix())
-    renderer = TrackRenderer(tracker.config.get("display", {}).get("smoothing_alpha", 1.0))
+    renderer = TrackRenderer(tracker.config.get("display", {}).get("smoothing_alpha", 1.0),
+                             model_name=detector_config["impl"]["detection"]["selected"])
     frames = failures = gmc_used = 0
     confirmed_identities = set()
     identities = set()

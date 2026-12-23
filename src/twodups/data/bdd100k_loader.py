@@ -1,4 +1,4 @@
-"""Stream BDD100K MOV frames into M0's I2 metadata and RGB pixels.
+"""Stream video frames into M0's I2 metadata and RGB pixels.
 
 The decoded image is an in-process value.  I2 itself remains serializable and
 points back to the source video and frame index; no frame cache is written.
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import json
+from itertools import islice
 import math
 from pathlib import Path
 import struct
@@ -116,10 +117,58 @@ def _load_annotations(path: Path | None, sequence_id: str) -> list[FrameAnnotati
     return sorted(result, key=lambda annotation: annotation.timestamp)
 
 
-class BDD100KVideoLoader:
-    def __init__(self, manifest: DatasetManifest, root: str | Path = REPO_ROOT) -> None:
-        if manifest.source != "BDD100K":
-            raise ValueError(f"Expected BDD100K manifest, got {manifest.source}")
+def replay_decoder(root: Path, media_ref: Ref, requested: str) -> str:
+    """Resolve the decoder before frame zero. Never retry or seek mid-sequence."""
+    if requested == "cpu":
+        return "cpu"
+    if requested != "nvdec":
+        raise ValueError("Unknown video decoder")
+    path = _resolve_ref(root, media_ref)
+    with av.open(str(path)) as container:
+        if len(container.streams.video) != 1:
+            raise ValueError("Expected one video stream")
+        stream = container.streams.video[0]
+        if stream.codec_context.name != "h264" or stream.has_b_frames:
+            raise ValueError("NVDEC replay needs low-delay H.264 without B frames")
+        if stream.codec_context.pix_fmt not in ("yuv420p", "yuvj420p"):
+            return "cpu"
+    return "nvdec"
+
+
+def _nvdec_frames(container):
+    """Only accept H.264 streams with one complete picture per input packet."""
+    stream = container.streams.video[0]
+    if stream.codec_context.name != "h264" or stream.has_b_frames:
+        raise ValueError("NVDEC replay needs low-delay H.264 without B frames")
+    if not stream.codec_context.is_hwaccel:
+        raise RuntimeError("Hardware decoder unavailable. Select --decoder cpu explicitly.")
+    # PyAV copies the decoded picture back as NV12. Match the planar input of
+    # the software decoder before swscale converts to RGB (including full range).
+    planar = av.video.reformatter.VideoReformatter()
+    for packet in container.demux(video=0):
+        if not packet.size:
+            continue
+        frames = packet.decode()
+        if len(frames) != 1 or packet.pts is None or frames[0].pts != packet.pts:
+            raise ValueError("NVDEC requires exactly one current picture per packet")
+        frame = frames[0]
+        if frame.format.name != "nv12" or not stream.codec_context.is_hwaccel:
+            raise RuntimeError("NVDEC expected hardware-decoded 8-bit NV12")
+        yield planar.reformat(frame, format="yuv420p")
+
+
+class VideoLoader:
+    """Decode one source at a time. Only BDD100K provides sparse box annotations."""
+
+    source: str
+
+    def __init__(self, manifest: DatasetManifest, root: str | Path = REPO_ROOT, *,
+                 decoder: str = "cpu") -> None:
+        if decoder not in ("cpu", "nvdec"):
+            raise ValueError("Unknown video decoder")
+        self.decoder = decoder
+        if manifest.source != self.source:
+            raise ValueError(f"Expected {self.source} manifest, got {manifest.source}")
         self.manifest = manifest
         self.root = Path(root).resolve()
         self.samples = {sample.sample_id: sample for sample in manifest.samples}
@@ -132,16 +181,24 @@ class BDD100KVideoLoader:
         for sample_id in self.manifest.splits[split]:
             yield from self.iter_sample(sample_id, max_frames=max_frames_per_sequence)
 
-    def iter_sample(self, sample_id: str, max_frames: int | None = None) -> Iterator[LoadedFrame]:
-        """Decode one sequence and attach each sparse label to its nearest frame."""
+    def iter_sample(self, sample_id: str, max_frames: int | None = None, *,
+                    attach_annotations: bool = True) -> Iterator[LoadedFrame]:
+        """Nearest-frame annotation matching is reserved for offline consumers."""
         if max_frames is not None and max_frames <= 0:
             raise ValueError("max_frames must be positive")
         sample = self.samples[sample_id]
         video_path = _resolve_ref(self.root, sample.media_ref)
+        if self.source != "BDD100K" and sample.annotation_ref is not None:
+            raise ValueError("Only BDD100K sparse annotations are supported")
         annotation_path = (_resolve_ref(self.root, sample.annotation_ref)
-                           if sample.annotation_ref is not None else None)
+                           if attach_annotations and sample.annotation_ref is not None else None)
         annotations = _load_annotations(annotation_path, sample.sequence_id)
-        with av.open(str(video_path)) as container:
+        options = {}
+        if self.decoder == "nvdec":
+            from av.codec.hwaccel import HWAccel
+
+            options["hwaccel"] = HWAccel(device_type="cuda", device="0", allow_software_fallback=False)
+        with av.open(str(video_path), **options) as container:
             if len(container.streams.video) != 1:
                 raise ValueError(f"Expected one video stream: {video_path}")
             stream = container.streams.video[0]
@@ -149,15 +206,20 @@ class BDD100KVideoLoader:
                 raise ValueError(f"Missing frame rate: {video_path}")
             fps = float(stream.average_rate)
             frames = self._decode(container, sample, fps, max_frames)
-            yield from self._attach_annotations(frames, annotations, fps, complete=max_frames is None)
+            if sample.fps is not None and not math.isclose(fps, sample.fps, rel_tol=1e-4):
+                raise ValueError("Declared fps differs from the video stream")
+            if annotations:
+                yield from self._attach_annotations(frames, annotations, fps, complete=max_frames is None)
+            else:
+                yield from frames
 
     def _decode(self, container: av.container.InputContainer, sample: Sample,
                 fps: float, max_frames: int | None) -> Iterator[LoadedFrame]:
         rotation: int | None = None
         last_timestamp: float | None = None
-        for index, decoded in enumerate(container.decode(video=0)):
-            if max_frames is not None and index >= max_frames:
-                break
+        converter = av.video.reformatter.VideoReformatter()
+        frames = _nvdec_frames(container) if self.decoder == "nvdec" else container.decode(video=0)
+        for index, decoded in enumerate(islice(frames, max_frames)):
             if rotation is None:
                 rotation = rotation_from_display_matrix(decoded)
             # Some official MOVs repeat or regress in PTS at the start. Keep the
@@ -171,7 +233,7 @@ class BDD100KVideoLoader:
             timestamp = max(0.0, candidate)
             if last_timestamp is not None:
                 timestamp = max(timestamp, last_timestamp + 0.001)
-            image = decoded.to_ndarray(format="rgb24")
+            image = converter.reformat(decoded, format="rgb24").to_ndarray()
             if rotation:
                 image = np.rot90(image, -(rotation // 90))
             image = np.ascontiguousarray(image)
@@ -230,3 +292,7 @@ class BDD100KVideoLoader:
             yield pending
         elif complete and annotations:
             raise ValueError("Video contains no frames for its annotations")
+
+
+class BDD100KVideoLoader(VideoLoader):
+    source = "BDD100K"

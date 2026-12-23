@@ -27,7 +27,8 @@ class M0DataIngest:
 
     def adapter(self, manifest: DatasetManifest, *, root: str | Path = REPO_ROOT) -> DatasetAdapter:
         """Create the configured dataset adapter without coupling later modules to BDD100K."""
-        adapter = build(manifest, root=root)
+        decoder = self.config.get("params", {}).get("decoder", "cpu")
+        adapter = build(manifest, root=root, decoder=decoder)
         problems = validate(manifest) + adapter.validate(manifest)
         if problems:
             raise ValueError("Invalid M0 manifest: " + "; ".join(problems))
@@ -35,9 +36,10 @@ class M0DataIngest:
 
     def iter_sample(self, manifest: DatasetManifest, sample_id: str, *,
                     root: str | Path = REPO_ROOT,
-                    max_frames: int | None = None) -> Iterator[LoadedFrame]:
+                    max_frames: int | None = None, attach_annotations: bool = True) -> Iterator[LoadedFrame]:
         """Yield the normalized I2 plus RGB runtime carrier for one sequence."""
-        yield from self.adapter(manifest, root=root).iter_sample(sample_id, max_frames=max_frames)
+        yield from self.adapter(manifest, root=root).iter_sample(
+            sample_id, max_frames=max_frames, attach_annotations=attach_annotations)
 
     def run(self, *inputs: Any, ctx: ModuleContext) -> ModuleRun:
         manifest = inputs[0] if inputs else ctx.manifest

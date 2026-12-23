@@ -4,7 +4,7 @@ name: 数据接入与标准化
 status: partial
 
 impl:
-  adapters: [bdd100k, kitti_road]
+  adapters: [bdd100k, kitti_road, vil100_video, road_video]
   planned_adapters: [kitti_tracking, cityscapes, culane, mot]
   calibration: optional_metadata   # KITTI Road 可由 calib/P2 生成 valid/stale；其余无验证内参时输出 missing
   storage: local_repository
@@ -15,6 +15,7 @@ io:
   outputs: [CalibratedFrame, DatasetManifest]     # I2 / I1
 
 params:
+  decoder: cpu   # nvdec 可用于无 B 帧的国内 H.264 视频，显式启用
   split: train
   sample_id: null
   max_frames: null

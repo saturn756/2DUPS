@@ -6,10 +6,10 @@
 
 当前实现状态：
 
-- M0：BDD100K 五段视频流式解码、KITTI Road 单图与标定接入可用；KITTI 当前只通过合成数据测试，其他数据集适配器待补齐。
-- M1：RGB 校验、质量评价、去噪和 CLAHE 低照度增强可用，阈值仍是初始值。
-- M2：官方 YOLO11n 检测适配器可用，已在一台服务器验证真实 GPU 推理，未做精度评测。
-- M3：OpenCV 与 Polar R-CNN DLA34 车道线方案、H 层和 I7 输出可用；新增 BDD100K M0→M1→M2→M3 集成运行入口。
+- M0：支持 BDD100K 视频、VIL-100 的 10 Hz 回放和 KITTI Road 单图。KITTI 当前只通过合成数据测试。
+- M1：联合视频按持续曝光变化切换暗部提亮和近白高光压缩。独立图像实验保留完整质量评价、去噪及 CLAHE。
+- M2：支持 YOLO11 系列逐帧检测和交通灯颜色提取，已在五段 BDD100K 视频中接入 M4。
+- M3 支持作业 4 的 OpenCV、Polar R-CNN DLA34 车道线方案。作业 5 采用 TwinLiteNet+ 共享一次前向推理，输出车道线和可行驶区域两张 I7 掩码。
 - M4：已接入 Ultralytics BoT-SORT 稳定配置及 ByteTrack 基线，输出 I6；支持背景运动补偿、车辆细类稳定与丢失恢复，尚未进行正式跟踪评测。
 - M5、E：接口和配置骨架已建立，算法和指标实现待补齐。
 
@@ -53,6 +53,80 @@ python scripts/run_m2_detection.py --sample-id 359ce11c-e2f58b33 --start-frame 3
 ```
 
 第二条命令输出 I5 JSON，用于检查真实检测框和接口对齐，不计算准确率。`python scripts/run_pipeline.py --module-config configs/m2_detection.yaml --dry-run` 只解析配置。
+
+## M0 至 M4 联合运行与信号灯识别
+
+准备项目 Linux 环境、清单中的五段 BDD100K 数据和 YOLO11s 专用权重。中文视频在 Linux 上使用系统的 Noto Sans CJK 与 DejaVu Sans Mono 字体（Ubuntu 软件包 fonts-noto-cjk、fonts-dejavu-core）。以下命令下载并校验 Polar R-CNN CULane 车道权重，运行夜间路口并检查输出。
+
+```bash
+python scripts/setup_lane_model.py --dataset culane
+python scripts/run_pipeline.py --sample-id 793b6756-ef820bf7 --output outputs/junction
+python scripts/check_perception.py --sample-id 793b6756-ef820bf7 --output outputs/junction
+```
+
+运行全部样本时，使用新的输出目录。推理与视频渲染可以分开执行。
+
+```bash
+python scripts/run_pipeline.py --all --output outputs/perception --no-video
+python scripts/run_pipeline.py --all --output outputs/perception --render-only
+python scripts/check_perception.py --output outputs/perception
+```
+
+- 每个样本目录包含 perception.mp4、frames.jsonl、summary.json、实际配置与 I7 掩码。帧日志的 `m1` 包含原始曝光、处理版本、原因与耗时。渲染按日志重建实际输入像素，不重复推理。日志保留完整候选，视频只画带有当前图像证据的车道线。
+- M1 默认 `--m1-policy lowlight_gamma`。持续变暗达 2 倍且满足低照条件 2 秒后，暗部按 γ=0.90 提亮，近白高光最多压低 24 级。持续回亮 2 秒后关闭。两次切换至少间隔 5 秒。切换时重新建立车道与跟踪状态，ID 可能变化。用 `--m1-policy raw` 做原图对照，或把 [配置](configs/m1_preprocess.yaml) 的 `video_lowlight.glare_strength` 设为 0 只提亮。
+- M2 使用 YOLO11s 及 960 输入。0.10 以上低分候选供 M4 续接，M3 辅助车辆框及独立检测显示按 0.25 筛选。M3 默认使用 Polar R-CNN DLA34 CULane。加 `--lane-config configs/m3_segmentation_llamas.yaml` 可回测 LLAMAS。M4 使用 BoT-SORT。M5 不参与。
+- I5 中的 signal 是当前灯色候选，I6 中的 signal 是各 ID 的确认结果。上方数字表示当帧已确认轨迹的灯色分布。白色角框为候选，青框为普通目标轨迹，红、黄、绿框为已确认的灯色，灰框为待定。标志牌只显示通用类别。画面只标类别或已确认的灯色，小目标可只画框。跟踪编号保留在 I6 日志中，供跨帧关联和显示平滑使用。结果不指定哪一盏灯适用于自车。
+- [联调记录与限制](docs/experiments/12_M0至M4信号灯联调.md)含真实片段、诊断口径与失败情况。
+
+### 国内道路回放和性能测试
+
+按 VIL-100 许可准备 `data/raw/assignment-4/VIL100/JPEGImages`，在新目录生成 10 段回放。每段保留 100 帧。输出视频附原始序列和 CC BY-NC-SA 4.0 署名。
+
+```bash
+python scripts/prepare_vil100_replay.py
+python scripts/run_pipeline.py --all --common data/processed/vil100-cn/common.yaml --parallel --overlay --pace-fps 30 --no-video --output outputs/road960
+python scripts/check_perception.py --manifest data/processed/vil100-cn/manifest.yaml --output outputs/road960
+python scripts/run_pipeline.py --all --common data/processed/vil100-cn/common.yaml --render-only --output outputs/road960
+```
+
+`--parallel` 只并行处理当前帧。M4 光流和 M2 同时开始，关联和 M3 等待当帧检测框。`--overlay` 使用当前 RGB 直接叠加，`--no-video` 关闭离线编码。设置 `--pace-fps 30` 后按固定时钟模拟到帧，前 10 帧单独预热，排队和绘制都计入延迟。没有预取或跳帧。普通 `--profile` 不限速，未开叠加时终点为帧日志写入。默认命令保留离线视频输出。
+
+[国内道路实时实验](docs/experiments/14_国内道路实时感知与叠加.md)记录了济青高速、北京、深圳及 VIL-100 独立路段的片段来源、复现步骤和超时情况。独立路段用以下命令复测，输出目录须为空或尚未创建。下面的硬解命令需要 CUDA 设备 0 和支持 NVDEC 的 PyAV。默认解码器是 CPU，可省去 `--decoder nvdec`，其余参数保持不变。硬解需要无 B 帧的 H.264，4:4:4 等不支持的像素格式在首帧前改走 CPU 并记录。按实际解码器分组，不能把 5 Hz 或 10 Hz 的回放当作原生 30 Hz 录像。
+
+```bash
+python scripts/prepare_vil100_replay.py --holdout --output data/processed/vil-causal
+python scripts/prepare_china_replay.py
+python scripts/check_replay_decoders.py data/processed/cn-roads/manifest.yaml data/processed/vil-causal/manifest.yaml
+python scripts/run_pipeline.py --all --common data/processed/cn-roads/common.yaml --max-frames 180 --parallel --overlay --pace-fps 30 --no-video --decoder nvdec --output outputs/domestic-live
+python scripts/run_pipeline.py --all --common data/processed/vil-causal/common.yaml --parallel --overlay --pace-fps 30 --no-video --decoder nvdec --output outputs/domestic-live
+python scripts/summarize_realtime.py outputs/domestic-live
+python scripts/summarize_realtime.py --by-source outputs/domestic-live
+python scripts/evaluate_vil_replay.py outputs/domestic-live
+```
+
+### CULane 实时推理
+
+联合入口默认使用 CULane。上面的两条 `run_pipeline.py` 命令可以同时追加 `--lane-cuda-graph`，以 FP32 重放当前帧的固定形状计算。M4 自动跳过没有输入和待维护轨迹的空分组，仍推进帧号。原生 30 Hz 高速、城市低帧率压力测试、逐帧对照和可选 TensorRT FP16 的复现命令见[实时推理实测](docs/experiments/15_CULane与实时推理优化.md)。
+
+若回放源可控，运行 `python scripts/prepare_china_replay.py --sliced-output data/processed/cn-sliced` 可在独立目录生成 4:4:4 林荫路口的无损多切片副本和清单。该操作会核对每帧 RGB 与时间戳，其他路段仍引用原文件。原始码流的成绩需单独保留。
+
+## 作业 5 场景理解
+
+**H 层最终运行**使用 `--twin large --road-guard`，另加 `--unstructured` 处理已知的非结构化路段。先运行 `python scripts/setup_assignment_5_twin.py` 和 `python scripts/prepare_assignment_5_guard.py`，在项目环境中补充 `safetensors==0.5.3`。[最终结果](docs/experiments/17_作业5联合验收.md)及[运行手册](docs/methods/17_作业5运行手册.md)说明验证范围与局限。
+
+### 不含 D40 分支的方案 A 对照
+
+准备好五段 BDD100K 视频和 YOLO11s-BDD100K 权重后，在项目环境内运行以下命令。视频输入须为 1280 × 720。选择新输出目录。
+
+```bash
+python scripts/setup_assignment_5_twin.py
+python scripts/run_pipeline.py --twin large --sample-id 793b6756-ef820bf7 --max-frames 120 --parallel --overlay --output outputs/hw5-demo
+python scripts/check_perception.py --sample-id 793b6756-ef820bf7 --output outputs/hw5-demo
+```
+
+作业 5 的 `--road-config configs/assignment_5.yaml` 默认选择 Large，`--twin medium` 更快。省去道路选项时保留作业 4 默认的 Polar R-CNN。M2 继续识别多类目标和灯色，M4 继续跟踪。青色表示本帧候选可行驶区域，绿线表示实测车道标线，跟踪编号只写入日志。坑洞实验头默认关闭，画面不能作为通行保证。
+
+[设计与运行手册](docs/methods/16_作业5方案A设计与运行.md)包括国内道路、CPU、GPU 性能测试和对照训练命令。[实验报告](docs/experiments/16_作业5场景理解实验报告.md)包括留出集、国内连续帧实测、失效案例与视频索引。
 
 ## 作业 4 车道线提取与保持
 
@@ -144,7 +218,7 @@ SHA-256 与配置值比较；适配器强制校验权重和类别模式。COCO m
 | s | `configs/m2_detection_bdd100k_yolo11s.yaml` | [dronefreak/bdd100k-yolo11s](https://huggingface.co/dronefreak/bdd100k-yolo11s) |
 | m | `configs/m2_detection_bdd100k_yolo11m.yaml` | [dronefreak/bdd100k-yolo11m](https://huggingface.co/dronefreak/bdd100k-yolo11m) |
 
-[本轮实测数据与限制](docs/experiments/10_BDD100K专用权重对照.md)：同一批 10 片段，每模型 3000 帧、640 输入；白天固定 raw，夜间沿用原缓存输入。精度仅来自 5 个稀疏标注帧，不是全视频 mAP。另有五帧 960 分辨率敏感性检查，不包含完整 960 跟踪。
+[本轮实测数据与限制](docs/experiments/10_BDD100K专用权重对照.md)：同一批 10 片段，每模型 3000 帧、640 输入；白天固定 raw，夜间沿用原缓存输入。精度仅来自 5 个稀疏标注帧，不是全视频 mAP。该轮五帧 960 分辨率敏感性检查与上文后续 M0 至 M4 联调分开记录。
 
 按配置指定路径取得 best.pt 并核对 SHA-256 后，可运行：
 

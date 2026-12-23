@@ -9,7 +9,7 @@ from .i1_dataset_manifest import DatasetManifest, Sample  # noqa: F401
 from .i2_calibrated_frame import CalibratedFrame, ImageSize  # noqa: F401
 from .i3_image_variant import ImageVariant, ImageVariantSet, QualityReport  # noqa: F401
 from .i4_match_result import FramePair, MatchResult, Transform  # noqa: F401
-from .i5_detection_set import Detection, DetectionSet  # noqa: F401
+from .i5_detection_set import Detection, DetectionSet, SignalState  # noqa: F401
 from .i6_track_set import Association, Track, TrackSet  # noqa: F401
 from .i7_segmentation_map import SegmentationMap  # noqa: F401
 from .i8_scene_graph import Edge, Evidence, FrameWindow, Node, SceneGraph2D  # noqa: F401

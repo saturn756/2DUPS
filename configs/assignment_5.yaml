@@ -1,0 +1,24 @@
+# Additional M3 output. Keep lane I7 and LaneObservation unchanged.
+module: M3
+# Joint runner uses TwinLiteNet+ when the Assignment 5 profile is requested.
+default_twin: large
+# Reproducible SegFormer comparison only.
+model: checkpoints/assignment-5/adapted/road.yaml
+class_schema:
+  0: background
+  1: drivable
+  2: obstacle
+  3: suspected_negative_obstacle
+  4: uncertain
+road_threshold: 0.50
+caution_threshold: 0.72
+min_area: 90
+pit_threshold: 0.50
+pit_area: 20
+pit_margin: 3
+object_threshold: 0.25
+obstacles: [person, rider, car, truck, bus, train, motor, bike]
+occlusion_fraction: 0.38
+brightness_jump: 45
+lane_conflict_threshold: 0.25
+min_support: 0.015

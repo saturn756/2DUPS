@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, is_dataclass
+from dataclasses import fields, is_dataclass
 import json
 from pathlib import Path
 import re
@@ -34,7 +34,7 @@ def _wire(value: Any) -> Any:
         return {"lane_id": value.lane_id, "score": value.score,
                 "points": value.points.tolist()}
     if is_dataclass(value):
-        return _wire(asdict(value))
+        return {f.name: _wire(getattr(value, f.name)) for f in fields(value)}
     if isinstance(value, dict):
         return {str(k): _wire(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):

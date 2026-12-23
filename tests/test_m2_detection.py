@@ -56,6 +56,42 @@ def _config():
     return load_module(REPO_ROOT / "configs/m2_detection.yaml")
 
 
+def _engine_config(**overrides):
+    cfg = _config()
+    params = cfg["params"]["detection"]
+    params.update(input_size=960, device=0, engine_precision="fp16",
+                  checkpoint_path="checkpoints/local.engine", checkpoint_sha256="f" * 64)
+    params.update(overrides)
+    return cfg
+
+
+@pytest.mark.parametrize("bad", [{"input_size": 640}, {"device": "cpu"}, {"engine_precision": None},
+                                 {"engine_precision": "int8"}, {"checkpoint_path": "checkpoints/model.pt"}])
+def test_engine_requires_local_static_configuration(bad):
+    with pytest.raises(ValueError):
+        YOLO11Detector(_engine_config(**bad))
+
+
+def test_static_engine_uses_only_current_720p_frame():
+    from dataclasses import replace
+    model = FakeModel(FakeBoxes([], [], []))
+    detector = YOLO11Detector(_engine_config(), model=model)
+    variants, images = _input()
+    output = detector.detect(variants, images)
+    assert output.status is Status.FAILED and "1280x720" in output.reason
+    assert model.source is None
+    variants = replace(variants, image_size=ImageSize(1280, 720))
+    result = FakeResult(model.boxes)
+    result.orig_shape = (720, 1280)
+    def predict(**kwargs):
+        assert kwargs["imgsz"] == (544, 960)
+        assert kwargs["source"].shape == (720, 1280, 3)
+        return [result]
+    model.predict = predict
+    output = detector.detect(variants, {"raw": np.zeros((720, 1280, 3), dtype=np.uint8)})
+    assert output.status is Status.OK
+
+
 @pytest.mark.parametrize("selected", ["yolo11n", "yolo11s", "yolo11m"])
 def test_one_yolo11_detection_becomes_aligned_i5(selected) -> None:
     model = FakeModel(FakeBoxes([[2, 3, 20, 21]], [0.91], [2]))
@@ -114,6 +150,14 @@ def test_invalid_bbox_fails_without_partial_objects() -> None:
     boxes = FakeBoxes([[2, 3, 20, 21], [-20, 2, 5, 8]], [0.91, 0.8], [2, 2])
     result = M2Detection(_config(), model=FakeModel(boxes)).detect(*_input())
     assert result.status is Status.FAILED and result.objects == []
+
+
+def test_collapsed_padding_proposal_is_dropped_but_interior_error_fails() -> None:
+    for y, status in ((0, Status.OK), (24, Status.OK), (6, Status.FAILED)):
+        boxes = FakeBoxes([[2, 3, 20, 21], [3, y, 5, y]], [0.91, 0.8], [2, 2])
+        result = M2Detection(_config(), model=FakeModel(boxes)).detect(*_input())
+        assert result.status is status
+        assert len(result.objects) == int(status is Status.OK)
 
 
 def test_checkpoint_path_and_hash_must_be_paired() -> None:

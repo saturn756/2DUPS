@@ -55,7 +55,9 @@ class SingleImageAdapter:
                 problems.append(f"sample {sample.sample_id} annotation_ref.kind must be {MASK_KIND!r}")
         return problems
 
-    def iter_sample(self, sample_id: str, *, max_frames: int | None = None) -> Iterator[LoadedFrame]:
+    def iter_sample(self, sample_id: str, *, max_frames: int | None = None,
+                    attach_annotations: bool = True) -> Iterator[LoadedFrame]:
+        # KITTI masks always stay in the evaluator.
         if max_frames is not None and max_frames <= 0:
             raise ValueError("max_frames must be positive")
         sample = self.samples[sample_id]

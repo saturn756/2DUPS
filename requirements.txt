@@ -26,9 +26,11 @@ torch==2.8.0+cu128
 torchvision==0.23.0+cu128
 ultralytics==8.3.184     # YOLO11n 检测适配器；不包含模型权重
 lap==0.5.12             # Ultralytics ByteTrack linear assignment
+scipy                   # 逐帧回放对齐比较
+# 可选 GPU 检测引擎见 requirements-tensorrt.txt，常规运行不需要安装。
 
 # ---- M3 语义/车道分割 ----
-# （PIDNet 以官方仓库为准，按需引入）
+# 可选作业 5 SegFormer-B0 依赖见 requirements-assignment5.txt。
 
 # ---- M5 系统集成 ----
 # （规则化 2D 场景集成，暂无额外依赖）

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .i5_detection_set import SignalState
 from .base import BBox, Ref, Status, TrackState
 
 
@@ -17,8 +18,15 @@ class Track:
     missed_frames: int = 0
     last_detection_id: str | None = None
     history_ref: Ref | None = None
+    signal: SignalState | None = None
 
     def __post_init__(self) -> None:
+        if self.signal is not None and (
+                not isinstance(self.signal, SignalState) or self.class_ref.split(".")[-1] != "traffic_light"
+                or self.current_bbox is None or self.missed_frames or not self.last_detection_id
+                or self.state not in (TrackState.NEW, TrackState.TRACKED)
+                or (self.state is TrackState.NEW and self.signal.color != "unknown")):
+            raise ValueError("Signal requires a matching current light track")
         if self.state is TrackState.LOST and self.current_bbox is not None:
             raise ValueError("Lost track cannot present a stale bbox as current")
 

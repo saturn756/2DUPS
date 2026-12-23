@@ -52,6 +52,7 @@ params:
     checkpoint_sha256: 2f9f7e6618d1bf59142a124b5768e9bbcdb0dedb07ff13baa6012b4a60107e55
     upstream_config: polarrcnn_culane_dla34.py
     device: auto
+    cuda_graph: false
     input_width: 800
     input_height: 320
     virtual_width: 1640

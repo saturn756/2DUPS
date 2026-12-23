@@ -1,0 +1,25 @@
+# https://github.com/chequanghuy/TwinLiteNetPlus
+source: 90f1b8695ae311d5123b05f8534b2e11e42499d2
+root: checkpoints/assignment-5/twin
+files:
+  model/model.py: d26dfc2ae950038ff334155438f8c5536aeac1087778a28a2feea6206fc97fd4
+  model/config.py: f34024ce090b63090a501bcad17d5681d968c9b1932e929b32d9f73ccd28384f
+  LICENSE: 6f5d45253175ad2d856dc82acfed573cd86e64a4e4ef93a250e2f83357159946
+variants:
+  medium:
+    file: medium.pth
+    id: 121z9XUh7_lgze8i6nS6Ne2HQ7ZG5_uG9
+    sha256: 04a7959946f687482256d1a499ee4e0ab5d523e9c1760be41e7e797dc65066ff
+  large:
+    file: large.pth
+    id: 1H8P-GrOUBOaVs5LEqXBfz0dC9gguUUio
+    sha256: 5605d1a8ce762c1b6f7d23f4c2e7ec9384bfd6e6887b040b43e1f8902a817e22
+lane_threshold: 0.50
+min_span: 35
+max_gap: 32
+fusion:
+  min_area: 240
+  pit_area: 60
+  pit_margin: 5
+  pit_threshold: 0.85
+  pit_uncertain: 0.50

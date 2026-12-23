@@ -10,7 +10,8 @@ from ...contracts.i1_dataset_manifest import DatasetManifest
 class DatasetAdapter(Protocol):
     name: str
 
-    def iter_sample(self, sample_id: str, *, max_frames: int | None = None) -> Iterator[LoadedFrame]:
+    def iter_sample(self, sample_id: str, *, max_frames: int | None = None,
+                    attach_annotations: bool = True) -> Iterator[LoadedFrame]:
         """把一个原始序列转换为统一的运行时 I2 + RGB 载体。"""
 
     def validate(self, manifest: DatasetManifest) -> list[str]:

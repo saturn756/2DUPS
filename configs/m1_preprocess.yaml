@@ -15,7 +15,19 @@ io:
 
 params:
   preserve_raw: true
-  variant_policy: quality_gate       # quality_gate selects accepted transforms; raw fixes the run to unmodified RGB
+  variant_policy: quality_gate       # 独立单帧实验。视频入口使用 lowlight_gamma 或固定 raw
+  save_report: true                 # 联合入口把曝光与决策写入帧日志
+  video_lowlight:
+    gamma: 0.90
+    glare_strength: 24             # 夜间近白高光最大压低量（0–50），0 仅做 gamma
+    dark_below: 40
+    bright_at: 80
+    dark_fraction_min: 0.45         # 开启时至少 45% 的像素欠曝
+    bright_fraction_max: 0.35       # 关闭时至多 35% 的像素欠曝
+    min_ratio: 2.0
+    confirm_s: 2.0
+    hold_s: 5.0
+    max_gap_s: 0.5
   normalize:
     color_space: RGB
     dtype: uint8
@@ -38,5 +50,5 @@ params:
     sigma_color: 20
     sigma_space: 5
 
-variant_scope: run                   # 一次评测运行固定 raw 或 enhanced，避免跨帧切换
+variant_scope: run                   # 固定版本实验。联合入口的低光策略会记录每次切换
 compare_downstream: true             # 阈值只供冒烟测试，不能宣称检测/跟踪改善

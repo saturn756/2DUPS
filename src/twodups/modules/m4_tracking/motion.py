@@ -1,7 +1,21 @@
 """Conservative image-plane motion estimation for M4."""
 from __future__ import annotations
+from dataclasses import dataclass
+
 import cv2
 import numpy as np
+
+
+@dataclass(frozen=True, eq=False)
+class PreparedFlow:
+    rgb: np.ndarray
+    previous: np.ndarray
+    points: np.ndarray
+    gray: np.ndarray
+    forward: np.ndarray | None
+    ok: np.ndarray | None
+    backward: np.ndarray | None
+    back_ok: np.ndarray | None
 
 
 class MotionCompensator:
@@ -13,11 +27,34 @@ class MotionCompensator:
         self.previous = None
         self.points = None
 
-    def update(self, rgb, boxes):
+    def prepare(self, rgb: np.ndarray) -> PreparedFlow | None:
+        """Read-only optical flow. The current object mask still requires I5."""
+        if (self.previous is None or self.points is None or len(self.points) < 20
+                or min(rgb.shape[:2]) < 8):
+            return None
+        gray = cv2.resize(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), None, fx=.5, fy=.5)
+        try:
+            return self._flow(rgb, gray)
+        except cv2.error:
+            # Retry in update so the synchronous error handling stays authoritative.
+            return None
+
+    def _flow(self, rgb, gray):
+        forward, ok, _ = cv2.calcOpticalFlowPyrLK(self.previous, gray, self.points, None)
+        backward = back_ok = None
+        if forward is not None:
+            backward, back_ok, _ = cv2.calcOpticalFlowPyrLK(gray, self.previous, forward, None)
+        return PreparedFlow(rgb, self.previous, self.points, gray, forward, ok, backward, back_ok)
+
+    def update(self, rgb, boxes, prepared: PreparedFlow | None = None):
         if min(rgb.shape[:2]) < 8:
             self.reset()
             return np.eye(2, 3), {"used": False, "reason": "gmc_small_image", "points": 0}
-        gray = cv2.resize(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), None, fx=.5, fy=.5)
+        if prepared is not None and (prepared.rgb is not rgb or prepared.previous is not self.previous
+                                     or prepared.points is not self.points):
+            raise ValueError("Prepared flow belongs to a different frame or tracker state")
+        gray = (prepared.gray if prepared is not None else
+                cv2.resize(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), None, fx=.5, fy=.5))
         height, width = gray.shape
         mask = np.full(gray.shape, 255, np.uint8)
         for box in boxes:
@@ -33,12 +70,10 @@ class MotionCompensator:
             if self.points is None or len(self.points) < 20:
                 report["reason"] = "gmc_few_points"
                 return warp, report
-            forward, ok, _ = cv2.calcOpticalFlowPyrLK(self.previous,gray,self.points,None)
-            if forward is None:
-                report["reason"] = "gmc_flow_failed"
-                return warp, report
-            backward, back_ok, _ = cv2.calcOpticalFlowPyrLK(gray,self.previous,forward,None)
-            if backward is None:
+            flow = prepared if prepared is not None else self._flow(rgb, gray)
+            forward, ok = flow.forward, flow.ok
+            backward, back_ok = flow.backward, flow.back_ok
+            if forward is None or backward is None:
                 report["reason"] = "gmc_flow_failed"
                 return warp, report
             previous, current = self.points.reshape(-1,2), forward.reshape(-1,2)

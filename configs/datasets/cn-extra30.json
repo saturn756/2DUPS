@@ -1,0 +1,46 @@
+[
+  {
+    "sid": "urban",
+    "scene": "城市快速路",
+    "source": "https://raw.githubusercontent.com/zhongliyangyyyyy/jtwfjb/d1512c20815951a4c97d5fe3440f1da4e98e0983/68178ea0312e2a1c6af0e2e2aa814816.mp4",
+    "offset": 0,
+    "count": 292,
+    "fps": 30,
+    "filters": "drawbox=y=ih-76:x=0:w=iw:h=76:color=black:t=fill",
+    "raw_sha256": "457600a2f938189e87199709634ca653237620249632b02e08a1e37ec85a4981",
+    "checksum": "9c2b07402821290d369c9af8026cc52a8bef633cae4214ac7b627af07939340c"
+  },
+  {
+    "sid": "coach",
+    "scene": "傍晚客车并行",
+    "source": "https://raw.githubusercontent.com/Met-G/vehicle-and-lane-detection/c8e8938b8c3ecad40e52553247596f9d297c052e/video.mp4",
+    "offset": 0,
+    "count": 306,
+    "fps": 30,
+    "filters": "crop=1728:972,scale=1280:720",
+    "raw_sha256": "7f2432e02f8380b5b7185ed7dd79c7ac9e698514a942cc93c4f1b83fcce17ad8",
+    "checksum": "0f81ce1e18ed0b3962ea81c335d515ede3a1882c6c3ffc723bb7ee7ad19e56f0"
+  },
+  {
+    "sid": "passing",
+    "scene": "阴天车流",
+    "source": "https://raw.githubusercontent.com/EUye9IM/dashcam-violation-detector/0cbd10cf67c88df79805fc222c9c6c79476a6e8a/test.mp4",
+    "offset": 0,
+    "count": 144,
+    "fps": 30,
+    "filters": "scale=1280:720",
+    "raw_sha256": "c770edb140eb7edcd0615a7fbaeb0dd8aeb2115a382a143f15ab62a94e477653",
+    "checksum": "128e5b54e8dba999db389cdecf80414e74657aeef04138b8cf5ec8cad4a44309"
+  },
+  {
+    "sid": "cross",
+    "scene": "骑行者横穿",
+    "source": "https://raw.githubusercontent.com/HaonanQ/lane-detection/0429752c4f0ac4ac781662210d9c9fb83c9d2410/test_videos/136755575-1-192.mp4",
+    "offset": 24,
+    "count": 435,
+    "fps": 29,
+    "filters": "null",
+    "raw_sha256": "0fd0755de11698564d70feab89b9a61740d8a7f6e9ef11fb606fd2a4b909b3e8",
+    "checksum": "18798f5bb1b77babe1f8853f187d6a519e199c4f5fc79d07a7a17670a9ffa2fc"
+  }
+]

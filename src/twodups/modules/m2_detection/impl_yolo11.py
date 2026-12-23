@@ -7,16 +7,19 @@ model so the contract can be checked without either dependency.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from pathlib import Path
 from typing import Any, Mapping
 
+import cv2
 import numpy as np
 
 from ...contracts.base import BBox, Status
 from ...contracts.i3_image_variant import ImageVariantSet
 from ...contracts.i5_detection_set import Detection, DetectionSet
 from ...utils.config import REPO_ROOT
+from .signals import SignalReader
 
 
 def _array(value: Any) -> np.ndarray:
@@ -42,6 +45,7 @@ class YOLO11Detector:
         if detection_impl.get("selected") not in {"yolo11n", "yolo11s", "yolo11m"}:
             raise ValueError("M2 detection adapter supports yolo11n, yolo11s and yolo11m")
         self.params = config["params"]["detection"]
+        self.signal_reader = SignalReader(**config["params"].get("traffic_light", {}))
         if self.params.get("scope") != "full_frame" or self.params.get("frequency") != "every_frame":
             raise ValueError("M2 first detection pass requires full-frame, every-frame inference")
         self.class_map = {int(key): value for key, value in self.params["class_map"].items()}
@@ -72,6 +76,16 @@ class YOLO11Detector:
             any(char not in "0123456789abcdef" for char in self.checkpoint_sha256)
         ):
             raise ValueError("checkpoint_sha256 must be 64 lowercase hex characters")
+        self.engine = self.params.get("engine_precision")
+        if self.engine is not None:
+            if self.engine not in ("fp16", "fp32") or self.input_size != 960:
+                raise ValueError("TensorRT requires fp16/fp32 and input_size=960")
+            if not (self.checkpoint_path or "").endswith(".engine"):
+                raise ValueError("TensorRT requires a pinned local engine")
+            if self.params["device"] not in ("cuda", "cuda:0", "0", 0):
+                raise ValueError("Build and run this engine on CUDA device 0")
+        elif (self.checkpoint_path or "").endswith(".engine"):
+            raise ValueError("Missing TensorRT engine precision")
         self.model = model
         self.class_schema_ref = f"{config_ref}#params.detection.class_map"
         self.producer_ref = "m2.yolo11_detector"
@@ -103,7 +117,23 @@ class YOLO11Detector:
             from ultralytics import YOLO
         except ImportError as exc:
             raise RuntimeError("ultralytics_not_installed") from exc
-        self.model = YOLO(str(checkpoint))
+        if self.engine:
+            # Do not let Ultralytics install optional libraries implicitly.
+            try:
+                import tensorrt as trt
+            except ImportError as exc:
+                raise RuntimeError("TensorRT 10 is required for this detector") from exc
+            with checkpoint.open("rb") as f:
+                header_size = int.from_bytes(f.read(4), "little")
+                if not 0 < header_size < 65536:
+                    raise ValueError("Invalid TensorRT metadata size")
+                meta = json.loads(f.read(header_size))
+            if (meta.get("precision") != self.engine or meta.get("tensorrt") != trt.__version__
+                    or meta.get("imgsz") != [544, 960] or meta.get("batch") != 1):
+                raise ValueError("TensorRT engine metadata mismatch, rebuild on the target host")
+            self.model = YOLO(str(checkpoint), task="detect")
+        else:
+            self.model = YOLO(str(checkpoint))
         return self.model
 
     def _result(self, variants: ImageVariantSet, *, status: Status,
@@ -128,29 +158,36 @@ class YOLO11Detector:
                 image.shape != (variants.image_size.height, variants.image_size.width, 3)):
             raise ValueError("M2 requires uint8 RGB pixels matching I3 image_size")
         try:
+            if self.engine and image.shape[:2] != (720, 1280):
+                raise ValueError("Static TensorRT profile requires 1280x720 RGB")
             model = self._get_model()
-            names = model.names
-            for class_id, item in self.class_map.items():
-                actual = names[class_id]
-                if str(actual).strip().lower() != item["name"].strip().lower():
-                    raise ValueError(f"checkpoint_class_schema_mismatch: {class_id}")
             # Ultralytics interprets NumPy arrays as BGR. M2's runtime carrier is RGB.
-            image_bgr = np.ascontiguousarray(image[:, :, ::-1])
+            image_bgr = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
             results = model.predict(
                 source=image_bgr, conf=self.score_threshold, iou=self.nms_iou,
-                imgsz=self.input_size, max_det=self.max_detections,
+                imgsz=(544, 960) if self.engine else self.input_size, max_det=self.max_detections,
                 classes=sorted(self.class_map), device=self.params["device"],
                 verbose=False, stream=False,
             )
+            # Reading names before predict loads a second TensorRT context.
+            names = model.names
+            for class_id, item in self.class_map.items():
+                if str(names[class_id]).strip().lower() != item["name"].strip().lower():
+                    raise ValueError(f"checkpoint_class_schema_mismatch: {class_id}")
             if len(results) != 1 or tuple(results[0].orig_shape) != image.shape[:2]:
                 raise ValueError("YOLO11 result is not aligned with input image")
             boxes = results[0].boxes
+            if hasattr(boxes, "cpu"):
+                boxes = boxes.cpu()  # Single transfer for coordinates, scores and class IDs.
             xyxy = _array(boxes.xyxy)
             scores = _array(boxes.conf)
             class_ids = _array(boxes.cls)
             if xyxy.ndim != 2 or xyxy.shape[1] != 4 or scores.shape != (len(xyxy),) or class_ids.shape != (len(xyxy),):
                 raise ValueError("Invalid YOLO11 boxes shape")
             objects: list[Detection] = []
+            operations = variants.get(variants.default_variant).operations
+            glare = (operations[0].get("glare_strength", 0)
+                     if len(operations) == 1 and operations[0].get("name") == "gamma_rgb" else 0)
             width, height = variants.image_size.width, variants.image_size.height
             for index, (coords, score, raw_class_id) in enumerate(zip(xyxy, scores, class_ids)):
                 if not math.isfinite(float(raw_class_id)) or int(raw_class_id) != raw_class_id:
@@ -163,11 +200,21 @@ class YOLO11Detector:
                 x1, y1, x2, y2 = (float(value) for value in coords)
                 if x1 < -1 or y1 < -1 or x2 > width + 1 or y2 > height + 1:
                     raise ValueError("YOLO11 bbox is outside the source image")
+                # A proposal confined to letterbox padding collapses on the image edge.
+                # Malformed and zero-area interior boxes must still fail validation.
+                if ((x1 == x2 and x1 in (0, width) and 0 <= y1 < y2 <= height)
+                        or (y1 == y2 and y1 in (0, height) and 0 <= x1 < x2 <= width)):
+                    continue
                 bbox = BBox(max(0.0, x1), max(0.0, y1), min(float(width), x2), min(float(height), y2))
+                label = self.class_map[class_id]["ref"]
                 objects.append(Detection(
                     detection_id=f"{variants.frame_id}:det:{index:04d}",
-                    class_ref=self.class_map[class_id]["ref"], bbox=bbox, score=float(score),
+                    class_ref=label, bbox=bbox, score=float(score),
                 ))
+            objects = self.signal_reader.suppress_nested(objects)
+            for obj in objects:
+                if obj.class_ref.split(".")[-1] == "traffic_light":
+                    obj.signal = self.signal_reader.read(image, obj.bbox, glare_strength=glare)
             return self._result(variants, status=Status.OK, objects=objects)
         except (AttributeError, FileNotFoundError, RuntimeError, ValueError,
                 KeyError, OSError, TypeError, IndexError) as exc:

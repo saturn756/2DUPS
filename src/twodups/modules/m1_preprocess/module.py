@@ -1,7 +1,7 @@
 """M1 first pass: RGB validation, quality metrics, conditional non-geometric variants.
 
-The public I3 records contain file references for generated PNGs. Pixels are
-also returned in ProcessedFrame for immediate in-process consumption.
+Standalone enhancements have PNG references. Video gamma variants carry the
+source frame reference and a reproducible LUT operation, with pixels in memory.
 """
 from __future__ import annotations
 
@@ -24,7 +24,8 @@ from ...utils.config import REPO_ROOT, load_module
 from ..base import ModuleContext, ModuleRun
 from .impl_clahe import enhance
 from .impl_denoise import denoise
-from .quality_metrics import measure
+from .lowlight import LowLightConfig, LowLightGate, gamma_rgb
+from .quality_metrics import measure, measure_exposure
 
 
 @dataclass
@@ -32,7 +33,7 @@ class ProcessedFrame:
     variants: ImageVariantSet
     quality: QualityReport
     images_rgb: dict[str, np.ndarray]
-    report_path: Path
+    report_path: Path | None
 
     @property
     def default_image_rgb(self) -> np.ndarray:
@@ -49,16 +50,19 @@ class M1Preprocess:
         self.config = config if config is not None else load_module(REPO_ROOT / "configs/m1_preprocess.yaml")
         self.config_ref = config_ref
         selected = self.config.get("impl", {}).get("enhancement", {}).get("selected")
-        if selected != "clahe_lab":
-            raise ValueError(f"M1 first pass supports only clahe_lab, got {selected!r}")
         if self.config.get("impl", {}).get("rectification") != "deferred":
             raise ValueError("M1 first pass cannot enable rectification without a calibration schema")
         self.params = self.config["params"]
         self.variant_policy = self.params.get("variant_policy", "quality_gate")
-        if self.variant_policy not in {"quality_gate", "raw"}:
-            raise ValueError(
-                "M1 variant_policy must be 'quality_gate' or 'raw', "
-                f"got {self.variant_policy!r}")
+        if self.variant_policy not in {"quality_gate", "raw", "lowlight_gamma"}:
+            raise ValueError(f"Unsupported M1 variant_policy: {self.variant_policy!r}")
+        # Legacy standalone callers override only the policy in the CLAHE config.
+        if selected != "clahe_lab" and (selected != self.variant_policy or selected == "quality_gate"):
+            raise ValueError(f"Unsupported M1 implementation {selected!r} for {self.variant_policy}")
+        self._video_config = (LowLightConfig(**self.params["video_lowlight"])
+                              if self.variant_policy == "lowlight_gamma" else None)
+        self._video_sequence: str | None = None
+        self._video_gate: LowLightGate | None = None
         normalize = self.params.get("normalize", {})
         if (not self.params.get("preserve_raw") or normalize.get("color_space") != "RGB" or
                 normalize.get("dtype") != "uint8" or normalize.get("resize") is not None):
@@ -107,14 +111,16 @@ class M1Preprocess:
             reasons.append(rectification_reason)
 
         exposure = self.params["exposure_pixels"]
-        metrics = measure(frame.image_rgb, int(exposure["under_lt"]), int(exposure["over_gt"]))
+        full = self.variant_policy == "quality_gate"
+        measure_frame = measure if full else measure_exposure
+        metrics = measure_frame(frame.image_rgb, int(exposure["under_lt"]), int(exposure["over_gt"]))
         gate = self.params["quality_gate"]
         low = (metrics["brightness_mean"] < gate["low_light"]["brightness_mean_lt"]
                and metrics["underexposed_fraction"] > gate["low_light"]["underexposed_fraction_gt"])
         severe = (metrics["brightness_mean"] < gate["severe_low_light"]["brightness_mean_lt"]
                   and metrics["underexposed_fraction"] > gate["severe_low_light"]["underexposed_fraction_gt"])
-        blurry = metrics["blur_laplacian_variance"] < gate["blur"]["laplacian_variance_lt"]
-        noisy = metrics["noise_sigma"] > gate["noisy"]["noise_sigma_gt"]
+        blurry = full and metrics["blur_laplacian_variance"] < gate["blur"]["laplacian_variance_lt"]
+        noisy = full and metrics["noise_sigma"] > gate["noisy"]["noise_sigma_gt"]
         overexposed = metrics["overexposed_fraction"] > gate["overexposed"]["overexposed_fraction_gt"]
         for condition, name in [(low, "low_light"), (severe, "severe_low_light"),
                                 (blurry, "blur"), (noisy, "noisy"), (overexposed, "overexposed")]:
@@ -122,7 +128,7 @@ class M1Preprocess:
                 flags.append(name)
 
         current_id = "raw"
-        if noisy and not blurry and self.variant_policy != "raw":
+        if noisy and not blurry:
             denoise_params = self.params["denoise"]
             try:
                 denoised = denoise(images[current_id], **denoise_params)
@@ -145,10 +151,47 @@ class M1Preprocess:
                 reasons.append("denoising_failed_fallback")
         else:
             operations.append({"operation": "denoising", "status": "skipped",
-                               "reason": ("variant_policy_raw" if self.variant_policy == "raw"
+                               "reason": ("video_policy" if not full
                                           else "blur_gate" if noisy else "noise_below_threshold")})
 
-        if low and self.variant_policy != "raw":
+        if self._video_config is not None:
+            if sequence_id != self._video_sequence or metadata.frame_index == 0:
+                self._video_sequence = sequence_id
+                self._video_gate = LowLightGate(self._video_config)
+            if self._video_gate is None:
+                reasons.append("gamma_disabled_after_failure")
+                failed = True
+            else:
+                reasons.append(self._video_gate.update(
+                    metadata.frame_index, metadata.timestamp, metrics, overexposed))
+            if self._video_gate is not None and self._video_gate.active:
+                gamma = self._video_config.gamma
+                strength = self._video_config.glare_strength
+                params = {"gamma": gamma, "glare_strength": strength}
+                try:
+                    enhanced = gamma_rgb(frame.image_rgb, gamma, strength)
+                    self._validate_transform(enhanced, frame.image_rgb)
+                    source = Ref(raw.media_ref.uri, "gamma_rgb_source", raw.media_ref.checksum)
+                    variants.append(ImageVariant(
+                        "enhanced", "enhanced", source, parent_variant_id="raw",
+                        coordinate_space=metadata.coordinate_space,
+                        operations=[{"name": "gamma_rgb", **params}]))
+                    images["enhanced"] = enhanced
+                    current_id = "enhanced"
+                    operations.append({"operation": "gamma_rgb", "status": "generated",
+                                       "input_variant_id": "raw", "output_variant_id": "enhanced",
+                                       "params": params})
+                except (cv2.error, ValueError) as exc:
+                    # Prevent repeated raw/enhanced switches on a failing transform.
+                    self._video_gate = None
+                    failed = True
+                    operations.append({"operation": "gamma_rgb", "status": "failed",
+                                       "reason": f"{type(exc).__name__}: {exc}"})
+                    reasons.append("enhancement_failed_fallback")
+            else:
+                operations.append({"operation": "gamma_rgb", "status": "skipped",
+                                   "reason": reasons[-1]})
+        elif low and full:
             lowlight = self.params["lowlight"]
             clip_limit = float(lowlight["clahe"]["clip_limit"])
             if blurry:
@@ -189,7 +232,7 @@ class M1Preprocess:
                                "reason": ("variant_policy_raw" if self.variant_policy == "raw"
                                           else "low_light_gate_not_met")})
 
-        if current_id == "raw":
+        if current_id == "raw" and self._video_config is None:
             reasons.append("variant_policy_raw" if self.variant_policy == "raw"
                            else "use_raw_no_accepted_processing")
         variant_set = ImageVariantSet(
@@ -209,7 +252,8 @@ class M1Preprocess:
             status=Status.UNRELIABLE if failed else Status.OK,
             producer_ref=producer, config_ref=resolved_config_ref,
         )
-        report_path = self._save_report(report, sequence_id, metadata.frame_index)
+        report_path = (self._save_report(report, sequence_id, metadata.frame_index)
+                       if self.params.get("save_report", True) else None)
         return ProcessedFrame(variant_set, report, images, report_path)
 
     @staticmethod

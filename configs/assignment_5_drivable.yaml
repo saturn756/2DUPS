@@ -1,0 +1,3 @@
+checkpoint: checkpoints/assignment-5/yolopv2.pt
+sha256: f2a8c8374203ae3e67ff9c184e931f763957de92a993b23269e4e721627f1f8c
+width: 640

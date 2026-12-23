@@ -47,11 +47,12 @@ def main() -> int:
             choice = result.variants.default_variant
             selected[choice] = selected.get(choice, 0) + 1
             metrics = result.quality.metrics
+            detail = (f"blur={metrics['blur_laplacian_variance']:.1f}, "
+                      f"noise={metrics['noise_sigma']:.1f}, " if "noise_sigma" in metrics else "")
             print(f"{sample_id} frame={frame.metadata.frame_index}: "
                   f"brightness={metrics['brightness_mean']:.1f}, "
                   f"under={metrics['underexposed_fraction']:.3f}, "
-                  f"blur={metrics['blur_laplacian_variance']:.1f}, "
-                  f"noise={metrics['noise_sigma']:.1f}, "
+                  f"{detail}"
                   f"flags={result.quality.quality_flags}, default={choice}")
         print(f"{sample_id}: processed={processed_count}, selected={selected}")
     print(f"Reports and generated PNGs: {m1.output_dir / m1.config_hash}")

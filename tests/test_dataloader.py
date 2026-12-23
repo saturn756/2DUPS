@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import av
 import numpy as np
 
 from twodups.contracts.base import CalibrationStatus, Ref
@@ -47,18 +48,18 @@ class TestBDD100KLoader(unittest.TestCase):
             self.assertEqual(rotation_from_display_matrix(frame), expected)
 
     def test_decode_corrects_regressing_pts_but_keeps_original(self) -> None:
-        class FakeFrame:
-            def __init__(self, time: float) -> None:
-                self.time = time
+        from fractions import Fraction
 
-            def to_ndarray(self, format: str) -> np.ndarray:
-                assert format == "rgb24"
-                return np.zeros((2, 3, 3), dtype=np.uint8)
+        def make_frame(time):
+            frame = av.VideoFrame.from_ndarray(np.zeros((2, 3, 3), np.uint8), format="rgb24")
+            frame.time_base = Fraction(1, 3000)
+            frame.pts = round(time * 3000)
+            return frame
 
         manifest = DatasetManifest("test", "1", "BDD100K", "research")
         loader = BDD100KVideoLoader(manifest)
         sample = Sample("seq", "seq", Ref("video.mov"))
-        container = SimpleNamespace(decode=lambda **kwargs: iter(map(FakeFrame, [0, 1/30, 1/30, 0.008, 0.2])))
+        container = SimpleNamespace(decode=lambda **kwargs: iter(map(make_frame, [0, 1/30, 1/30, 0.008, 0.2])))
         with patch("twodups.data.bdd100k_loader.rotation_from_display_matrix", return_value=0):
             frames = list(loader._decode(container, sample, 30.0, None))
         self.assertEqual([frame.metadata.source_timestamp for frame in frames], [0, 1/30, 1/30, 0.008, 0.2])

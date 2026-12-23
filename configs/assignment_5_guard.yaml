@@ -1,0 +1,21 @@
+# Additional evidence, evaluated separately from the original Twin route.
+damage:
+  model: checkpoints/assignment-5/rdd.safetensors
+  url: https://huggingface.co/dronefreak/rdd2022-yolov8n/resolve/5b2d2635d722118c56f54cf5388120c0f9a3ea8e/model.safetensors
+  sha256: e256a706e193e0f4fa1cf01f92326bb0fcfb0ff1819a6d1de8f12e721dfd3a3b
+  input: 640
+  nms_iou: 0.50
+  floor: 0.05
+  margin: 3
+  warning: 0.35
+  uncertain: 0.10
+segmentation_comparison:
+  model: checkpoints/assignment-5/pothole.pt
+  url: https://huggingface.co/keremberke/yolov8n-pothole-segmentation/resolve/132feb1b360d9b3b5b3eed9b96add0ad42d2a026/best.pt
+  sha256: 375c8a7c2603a3fffe22c546d24aeab9ae9ffeb71550363354fc414473b16eba
+terrain:
+  confidence: 0.90
+  inset: 6
+exposure:
+  jump: 32
+  ratio: 1.5

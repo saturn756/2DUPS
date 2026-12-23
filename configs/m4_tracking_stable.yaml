@@ -18,6 +18,10 @@ params:
   use_geometry: true
   merge_vehicle_classes: true
   min_confirmations: 3
+  traffic_light:
+    match_thresh: 0.72
+    fuse_score: false
+    color_confirmations: 2
 display:
   smoothing_alpha: 0.65
 producer_ref: m4.ultralytics_botsort

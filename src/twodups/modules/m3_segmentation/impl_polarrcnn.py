@@ -30,6 +30,16 @@ def model_path(path: str | Path) -> Path:
     return target
 
 
+def _source_points(uv: np.ndarray, width: int, height: int, top: int,
+                   virtual_h: int, cut_h: int) -> np.ndarray:
+    """Invert get_lane_point's full-canvas normalization and the source crop."""
+    # Upstream already undoes the resize to the network input. The remaining
+    # vertical span is 417 rows for LLAMAS and 320 for CULane.
+    x = uv[:, 0] * width
+    y = top + (uv[:, 1] * virtual_h - cut_h) * (height - top) / (virtual_h - cut_h)
+    return np.column_stack((x, y))
+
+
 class PolarRCNNDLA34:
     """Adapter for the pinned Polar R-CNN DLA34 models."""
 
@@ -53,6 +63,8 @@ class PolarRCNNDLA34:
         if not 0 < self.score_threshold < 1 or min(
                 self.input_w, self.input_h, self.virtual_w, self.virtual_h) <= 0:
             raise ValueError("invalid Polar R-CNN input or score configuration")
+        if not 0 <= self.cut_h < self.virtual_h:
+            raise ValueError("Polar R-CNN cut_height must be within the virtual canvas")
         marker = self.source_root / ".2dups-source-commit"
         if not marker.is_file() or marker.read_text(encoding="utf-8").strip() != POLAR_COMMIT:
             raise FileNotFoundError(
@@ -87,6 +99,40 @@ class PolarRCNNDLA34:
         # Lower it only when the project threshold asks for more candidates; the
         # public threshold is still applied below in predict().
         self.head.conf_thres = min(float(self.head.conf_thres), self.score_threshold)
+        self._graph = None
+        if config.get("cuda_graph", False):
+            self._capture_features()
+
+    def _features(self, tensor):
+        # Match the pinned eval path up to the dynamically indexed ROI head.
+        features = self.model.neck(self.model.backbone(tensor)[1:])
+        return features, self.model.rpn_head(features)
+
+    def _capture_features(self):
+        """Capture fixed-shape FP32 kernels once per model, using synthetic input."""
+        if not self.device.startswith("cuda"):
+            raise ValueError("lane CUDA Graph requires a CUDA device")
+        torch = self.torch
+        with torch.cuda.device(self.device), torch.inference_mode():
+            self._input = torch.zeros((1, 3, self.input_h, self.input_w), device=self.device)
+            stream = torch.cuda.Stream(device=self.device)
+            stream.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(stream):
+                for _ in range(3):
+                    self._features(self._input)
+            torch.cuda.current_stream().wait_stream(stream)
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph, stream=stream):
+                self._captured = self._features(self._input)
+            self._graph = graph
+
+    def _forward(self, tensor):
+        if self._graph is None:
+            return self.model(tensor)
+        # The runner keeps M3 serial. The graph always consumes the current frame.
+        self._input.copy_(tensor)
+        self._graph.replay()
+        return self.head(*self._captured)
 
     def _resolve_device(self, requested: str) -> str:
         if requested == "auto":
@@ -149,11 +195,7 @@ class PolarRCNNDLA34:
             np.ascontiguousarray(resized.transpose(2, 0, 1))).float().div_(255.0)
         tensor = tensor.unsqueeze(0).to(self.device)
         with self.torch.inference_mode():
-            if self.device.startswith("cuda"):
-                self.torch.cuda.synchronize(self.device)
-            output = self.model(tensor)
-            if self.device.startswith("cuda"):
-                self.torch.cuda.synchronize(self.device)
+            output = self._forward(tensor)
         result = []
         for index, lane in enumerate(output["lane_list"][0]):
             score = float(lane["conf"])
@@ -162,10 +204,8 @@ class PolarRCNNDLA34:
             uv = np.asarray(lane["points"], dtype=np.float64)
             if uv.ndim != 2 or uv.shape[1] != 2 or len(uv) < 2:
                 continue
-            x = uv[:, 0] * width
-            y = top + (uv[:, 1] * self.virtual_h - self.cut_h) * (
-                height - top) / self.input_h
-            points = np.column_stack((x, y))
+            points = _source_points(uv, width, height, top, self.virtual_h, self.cut_h)
+            x, y = points.T
             valid = (np.isfinite(points).all(axis=1) & (x >= 0) & (x <= width - 1) &
                      (y >= 0) & (y <= height - 1))
             points = points[valid]
@@ -188,18 +228,29 @@ def _pred_lanes_preserve_confidence(self, pred_dict):
     batch, anchors = base.shape[0], base.shape[1]
     base[..., 0] = base[..., 0] + offsets * self.img_w
     samples = self.coord_transform.cartesian2img(base).view(batch, anchors, -1, 2)
+    # Preserve upstream device arithmetic. Normalizing after copying to the
+    # CPU changes coordinates by fractions of a pixel near rounding boundaries.
+    x, y = samples.unbind(-1)
+    yn = (y * ((self.ori_img_h - self.cut_height) / self.img_h) + self.cut_height) / self.ori_img_h
+    coords = torch.stack((x / self.img_w, yn, x), dim=-1).detach().cpu().numpy()
+    scores = cls_batch.detach().cpu().numpy()
+    ends = end_batch.detach().cpu().numpy()
     outputs = []
-    for scores, endpoints, points in zip(cls_batch, end_batch, samples):
-        keep = scores >= self.conf_thres
-        scores, endpoints, points = scores[keep], endpoints[keep], points[keep]
+    for confidence, endpoints, points in zip(scores, ends, coords):
         lanes = []
-        for score, endpoint, lane_points in zip(scores, endpoints, points):
-            decoded = self.get_lane_point(endpoint.unsqueeze(0), lane_points.unsqueeze(0))
-            if not decoded:
-                continue
-            lane = decoded[0]
-            lane["conf"] = float(score.detach().cpu().item())
-            lanes.append(lane)
+        for i in np.flatnonzero(confidence >= self.conf_thres):
+            first, last = map(float, endpoints[i])
+            start = min(max(0, round(first * self.num_strips)), self.num_strips)
+            end = min(round(last * self.num_strips), self.num_offsets)
+            # Match the pinned decoder's prefix test on unnormalized x.
+            raw = points[i, :, 2]
+            valid = raw >= 0
+            prefix = valid[:start] & (raw[:start] <= 1)
+            valid[end:] = False
+            valid[:start] &= np.logical_and.accumulate(prefix[::-1])[::-1]
+            xy = points[i, valid, :2]
+            if len(xy) > 1:
+                lanes.append({"points": xy[::-1].astype(np.float64), "conf": float(confidence[i])})
         outputs.append(lanes)
     return outputs
 

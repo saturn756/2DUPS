@@ -52,6 +52,7 @@ params:
     checkpoint_sha256: 21639009dc7d36ead55afabd8025a2d65a26903872ceb0dcda765bfd911b19a8
     upstream_config: polarrcnn_llamas_dla34.py
     device: auto
+    cuda_graph: false
     input_width: 800
     input_height: 320
     virtual_width: 1276

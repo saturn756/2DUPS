@@ -1,6 +1,7 @@
 # 已在 2026-09-26 的 Linux x86_64 / Python 3.11.16 / NVIDIA driver 570.144 / 2dups 环境验证。
 # 精确锁定 CUDA 12.8 版 PyTorch；不锁定 wheel 字节、驱动或 Conda 系统库；勿在 macOS 复用。
 --extra-index-url https://download.pytorch.org/whl/cu128
+# TwinLiteNet+ uses this base environment. For SegFormer comparisons add requirements-assignment5.txt.
 av==18.1.0
 certifi==2026.7.22
 charset-normalizer==3.5.1

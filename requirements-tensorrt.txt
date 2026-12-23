@@ -1,0 +1,7 @@
+# Optional Linux / CUDA 12 engine builder and runtime. Install separately.
+--extra-index-url https://pypi.nvidia.com
+onnx==1.17.0
+protobuf==5.29.5
+tensorrt-cu12-bindings==10.13.3.9
+tensorrt-cu12-libs==10.13.3.9
+tensorrt-cu12==10.13.3.9

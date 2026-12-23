@@ -1,7 +1,7 @@
-"""M3 lane feature extraction: Polar R-CNN observations and aligned I7 lane mask."""
+"""M3 lane observations, aligned I7 and optional shared TwinLiteNet+ road scores."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 from pathlib import Path
 import re
@@ -53,15 +53,17 @@ class M3Segmentation:
         self.config_ref = config_ref
         self.detector = detector
         self._tracker: LaneTracker | None = None
+        self._camera_ref = None
         self._active_sequence: str | None = None
+        self._active_variant: str | None = None
         self._active_size: tuple[int, int] | None = None
         self.params = self.config.get("params", {})
         detector_name = self.config.get("impl", {}).get("detector", "polar_rcnn_dla34")
-        if detector_name not in {"opencv", "polar_rcnn_dla34"}:
+        if detector_name not in {"opencv", "polar_rcnn_dla34", "twinliteplus"}:
             raise ValueError(f"unsupported M3 detector: {detector_name}")
         self.detector_name = detector_name
-        self.producer_ref = ("m3.opencv_lane" if detector_name == "opencv"
-                             else "m3.polar_rcnn_dla34")
+        self.producer_ref = {"opencv": "m3.opencv_lane", "polar_rcnn_dla34": "m3.polar_rcnn_dla34",
+                             "twinliteplus": "m3.twinliteplus"}[detector_name]
         self._artifact_root = Path(self.params.get(
             "artifact_root", "outputs/assignment-4/artifacts"))
         if not self._artifact_root.is_absolute():
@@ -77,13 +79,18 @@ class M3Segmentation:
         if self.detector is None:
             if self.detector_name == "opencv":
                 self.detector = OpenCVLaneDetector(self.params.get("opencv", {}))
+            elif self.detector_name == "twinliteplus":
+                from .twin import TwinPredictor
+                cfg = self.params["model"]
+                self.detector = TwinPredictor(cfg["scale"], cfg["device"], cfg["cuda_graph"],
+                                              cfg.get("hazard", False))
             else:
                 model_cfg = dict(self.params.get("model", {}))
                 self.detector = PolarRCNNDLA34(model_cfg)
         return self.detector
 
     def detect(self, variants: ImageVariantSet,
-               images_rgb: dict[str, np.ndarray]) -> list[LaneCandidate]:
+               images_rgb: dict[str, np.ndarray], *, shared=None) -> list[LaneCandidate]:
         if not isinstance(variants, ImageVariantSet):
             raise TypeError("M3 expects an ImageVariantSet")
         selected = variants.default_variant
@@ -91,11 +98,23 @@ class M3Segmentation:
         if image is None:
             raise ValueError(f"I3 selected image pixels are missing: {selected}")
         if selected != "raw":
-            raise ValueError("M3 assignment 4 requires the aligned raw variant")
+            variant = variants.get(selected)
+            if (self.params.get("source_image_policy") != "raw_or_gamma_rgb"
+                    or selected != "enhanced" or variant.parent_variant_id != "raw"
+                    or len(variant.operations) != 1 or variant.operations[0].get("name") != "gamma_rgb"):
+                raise ValueError("M3 requires raw RGB or an explicitly enabled video gamma variant")
         if image.dtype != np.uint8 or image.shape != (
                 variants.image_size.height, variants.image_size.width, 3):
             raise ValueError("M3 RGB pixels do not match I3 image_size")
-        predictions = self._get_detector().predict(image)
+        detector = self._get_detector()
+        if self.detector_name == "twinliteplus":
+            from .twin import lane_curves
+            maps = detector(image)
+            predictions = lane_curves(maps[1], detector.cfg)
+            if shared is not None:
+                shared["RoadScores"] = maps[::2]
+        else:
+            predictions = detector.predict(image)
         result = []
         for index, row in enumerate(predictions):
             result.append(LaneCandidate(
@@ -131,8 +150,9 @@ class M3Segmentation:
             raise ValueError("M1 quality report is not aligned with the selected I3 frame")
         candidates: list[LaneCandidate] = []
         error: str | None = None
+        shared = {}
         try:
-            candidates = self.detect(variants, images_rgb)
+            candidates = self.detect(variants, images_rgb, shared=shared)
         except (OSError, RuntimeError, ValueError, ImportError) as exc:
             error = f"{type(exc).__name__}: {exc}"
 
@@ -145,6 +165,9 @@ class M3Segmentation:
         if error is not None:
             decision = LaneDecision("lost", "detector_failed", alert="unknown",
                                     diagnostics={"error": error})
+        elif self.params.get("unstructured"):
+            self._tracker = None
+            decision = LaneDecision("lost", "unstructured", alert="unknown")
         elif single_frame:
             pair, reason, quality = choose_ego_pair(
                 candidates, w, h, self._temporal_config)
@@ -172,16 +195,35 @@ class M3Segmentation:
                 if timestamp is None:
                     timestamp = frame_index / self._frame_rate
                 if (self._tracker is None or self._active_sequence != variants.sequence_id or
+                        self._active_variant != variants.default_variant or
                         self._active_size != (w, h)):
                     self._tracker = LaneTracker(self._temporal_config, self._frame_rate)
+                    self._camera_ref = None
                     self._active_sequence = variants.sequence_id
+                    self._active_variant = variants.default_variant
                     self._active_size = (w, h)
+                if self.detector_name == "twinliteplus" and self._camera_ref is None:
+                    # Acquire a supported row above the bonnet, then keep the same
+                    # reference for the whole sequence. Never extend a lane under the hood.
+                    for ref in (.80, .75, .70, .65, .60, .55):
+                        cfg = replace(self._temporal_config, reference_y=ref,
+                                      road_y_min=ref-.16, road_y_max=ref+.08)
+                        pair, _, _ = choose_ego_pair(candidates, w, h, cfg)
+                        if pair is not None:
+                            bottom = min(max(pair.left.points[:, 1]), max(pair.right.points[:, 1]))/h
+                            ref = round(max(.53, min(.80, bottom-.065)), 3)
+                            self._camera_ref = ref
+                            self._tracker = LaneTracker(replace(cfg, reference_y=ref,
+                                road_y_min=ref-.16, road_y_max=ref+.08), self._frame_rate)
+                            break
                 decision = self._tracker.step(
                     sequence_id=variants.sequence_id, frame_id=variants.frame_id,
                     frame_index=frame_index, timestamp=timestamp, image_rgb=image,
                     candidates=candidates, quality_report=quality_report,
                     vehicle_boxes=boxes, vehicle_data_valid=vehicle_valid)
 
+                if self.detector_name == "twinliteplus":
+                    decision.diagnostics["reference_y"] = self._tracker.config.reference_y
         mask = _render_lane_mask(decision, w, h)
         i7 = _write_i7(mask, variants, self._artifact_root, self._class_schema_ref,
                        self.config_ref, self.producer_ref, decision, error)
@@ -197,7 +239,7 @@ class M3Segmentation:
             decision.reason if error is None else "detector_failed"]
         if error is not None:
             degraded.append(error)
-        return ModuleRun(outputs={"SegmentationMap": i7,
+        return ModuleRun(outputs={**shared, "SegmentationMap": i7,
                                   "LaneObservation": observation},
                          degraded=degraded)
 
@@ -267,7 +309,9 @@ def _write_i7(mask: np.ndarray, variants: ImageVariantSet,
     try:
         folder.mkdir(parents=True, exist_ok=True)
         temp = folder / f"{identity}_lane.tmp.png"
-        if not cv2.imwrite(str(temp), mask):
+        options = ([cv2.IMWRITE_PNG_FILTER, cv2.IMWRITE_PNG_FILTER_NONE]
+                   if hasattr(cv2, "IMWRITE_PNG_FILTER") else [])
+        if not cv2.imwrite(str(temp), mask, options):
             raise OSError("OpenCV failed to encode the lane mask")
         temp.replace(target)
         checksum = hashlib.sha256(target.read_bytes()).hexdigest()
@@ -278,7 +322,7 @@ def _write_i7(mask: np.ndarray, variants: ImageVariantSet,
                   and decision.state == "tracked" else Status.UNRELIABLE)
         missing = False
         reason = decision.reason if status is not Status.OK else None
-    except (OSError, ValueError) as exc:
+    except (cv2.error, OSError, ValueError) as exc:
         class_ref = None
         status = Status.FAILED
         missing = True

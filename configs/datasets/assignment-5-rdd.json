@@ -1,0 +1,6005 @@
+[
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000004.jpg",
+  "sha256": "ad29bc20587b1e674943fd200db4d6e039b9472260c39ab854f37bb792aa1320",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    137.0,
+    510.0,
+    282.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000091.jpg",
+  "sha256": "a3905da10ec3bdf7d1636221d850c295cd94549962e7303b8cb5a7bb75f038fc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    123.0,
+    2.0,
+    105.0,
+    49.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000107.jpg",
+  "sha256": "826adb5a62279dfdd55b20a57b8a0c719c9be2c80a5302d4436d7d63af0cca8c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    129.0,
+    192.0,
+    231.0,
+    186.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000132.jpg",
+  "sha256": "4753b54dd4fd63c9a49fae98faee31a55f783d2bc7e890c2330fde4cddde9909",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    96.0,
+    511.0,
+    365.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000183.jpg",
+  "sha256": "831c350799b51f13ba6827675069ad13b0778024ca8daeefe8bef87f76025d34",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    92.0,
+    511.0,
+    346.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000203.jpg",
+  "sha256": "19e2eeb2298585f3cad5f91c63b8cb0f967813d86dc6238785c07724fcdbfc49",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    173.0,
+    151.0,
+    30.0,
+    32.0
+   ],
+   [
+    1.0,
+    355.0,
+    260.0,
+    156.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000263.jpg",
+  "sha256": "262ef96871cf59fa7acc856e5347352f08546bacc27a9cef07d9de51be1cd9f2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    29.0,
+    511.0,
+    335.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000329.jpg",
+  "sha256": "83f3928c8ddf42644ab05cf34c133f2d730f3c426346b60df37cc7e0598826aa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    127.0,
+    181.0,
+    385.0,
+    330.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000343.jpg",
+  "sha256": "ba80740b0f7d6d6b9d34b0562e74b52371eccebe67c56590ca5f3616b9e994f4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    14.0,
+    192.0,
+    171.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000357.jpg",
+  "sha256": "b595b87c99f6f6c6586bae87d5e453fde0483e9695df13c240f7c945af73fc37",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    46.0,
+    1.0,
+    91.0,
+    28.0
+   ],
+   [
+    22.0,
+    1.0,
+    46.0,
+    8.0
+   ],
+   [
+    97.0,
+    179.0,
+    249.0,
+    209.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000366.jpg",
+  "sha256": "21183b8f8b6768b98857544e02b4b654dac3fc98645e84daf5f73392c2ab7201",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    36.0,
+    281.0,
+    307.0,
+    231.0
+   ],
+   [
+    1.0,
+    10.0,
+    36.0,
+    28.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000395.jpg",
+  "sha256": "edacfec01b0615dbc5c343b76a5a76280c7f904d6172315ef831f26502189db1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    202.0,
+    377.0,
+    297.0,
+    134.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000473.jpg",
+  "sha256": "86a36b5b4eaa6b8372d895bd70ef142f7c6577a0c3a52bf825cff25040123a98",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    129.0,
+    509.0,
+    221.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000495.jpg",
+  "sha256": "6ecef2e6db450cd053da3e38d0a647b3028cadcbb24ef41110781f76078d6382",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    40.0,
+    208.0,
+    422.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000542.jpg",
+  "sha256": "e628db029afbedbde0fe95f37f8df251a8d35b9d5793d080e91415a83008c739",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    56.0,
+    62.0,
+    140.0,
+    80.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000579.jpg",
+  "sha256": "e7eeefb82c28e531e41e5fca49e530a628955f06dd30e629a76553c08f78f642",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    91.0,
+    511.0,
+    330.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000783.jpg",
+  "sha256": "cda3878becd4e0235241c26420b21842ebb47bdf84e37b83ea944647df8302d8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    129.0,
+    29.0,
+    159.0,
+    93.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000819.jpg",
+  "sha256": "7ae9d95abea00769e9900d4c78d2e3bb7349842ec8d942a900428beee74a4e78",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    125.0,
+    1.0,
+    107.0,
+    83.0
+   ],
+   [
+    89.0,
+    14.0,
+    66.0,
+    36.0
+   ],
+   [
+    336.0,
+    339.0,
+    175.0,
+    170.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000902.jpg",
+  "sha256": "a726c01c41839c77b08dc3cfa1681a3d34957ef80454cb5539d88c6a0535d7da",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    28.0,
+    319.0,
+    346.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000954.jpg",
+  "sha256": "1f9ff16074c4cc8f8c978b743fdebdd3b10496b4703cb6be4ce3c39a9c37e51e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    96.0,
+    511.0,
+    379.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001001.jpg",
+  "sha256": "de19cad6ce58797dadc5c36699be46d7c82e49b6de4c9a848cfe348817223074",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    56.0,
+    1.0,
+    84.0,
+    16.0
+   ],
+   [
+    126.0,
+    143.0,
+    216.0,
+    169.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001033.jpg",
+  "sha256": "b3fd59e229701a4ba6e17bca28df66a88db08b7a5d1b346d3f7e9c61023d8507",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    111.0,
+    8.0,
+    112.0,
+    55.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001044.jpg",
+  "sha256": "eb2c9319883cfc204c6c0000a93eda117722229fcf668bdff12d73182a81c11d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    164.0,
+    75.0,
+    137.0,
+    82.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001047.jpg",
+  "sha256": "14409796fd84e92aca053c7b461b4a2963ab34c1902ce757f44a8c05a8b3ca00",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    129.0,
+    511.0,
+    206.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001068.jpg",
+  "sha256": "85fff0c505fb6024a61b2409f73478a5b29864407a1ff5379f0c89bfd95f044d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    149.0,
+    1.0,
+    182.0,
+    106.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001073.jpg",
+  "sha256": "613654b3bcd9c58a757050164aa6fa8e31d8d646d5927e4d308ba8e44203997c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    66.0,
+    38.0,
+    126.0,
+    71.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001259.jpg",
+  "sha256": "418b16f548e2b7c8ae2d55c3377321e9896c356bcac1ff1bc6646c82c92804dd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    330.0,
+    196.0,
+    178.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001441.jpg",
+  "sha256": "f85116c980b28fcfd00dba1b47f616306b5b2f76e55001339c94e20434497a2d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    73.0,
+    13.0,
+    63.0,
+    40.0
+   ],
+   [
+    106.0,
+    1.0,
+    107.0,
+    81.0
+   ],
+   [
+    293.0,
+    329.0,
+    219.0,
+    180.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001460.jpg",
+  "sha256": "d693319f5442e675814a505934a524126513de4c228d2f82b8873a4328699275",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    142.0,
+    510.0,
+    300.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001537.jpg",
+  "sha256": "a7d32e2d5ede7e35f72bf70fcbc5b967b834642ad5b9eda43511e58635f2c9ac",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    36.0,
+    193.0,
+    213.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001628.jpg",
+  "sha256": "4a4b9675c5a1ba2971fd9d3dab7412a2a3f0f4fce708131368eff2a5461c2743",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    24.0,
+    511.0,
+    332.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001633.jpg",
+  "sha256": "9bc2366e912000965c9a112ba531ed195a74b111bf7428dfe7bcfe8dec72e44f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    183.0,
+    510.0,
+    327.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001655.jpg",
+  "sha256": "d8fba576f8b878c83d826ddb561846ff1b5fb5a6dc32ee9f9304e985278964b9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    16.0,
+    502.0,
+    303.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001747.jpg",
+  "sha256": "8d79b6655f871ceb3a17833b842977d7418dac4862193f1ccd591f0eac4a4db4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    166.0,
+    510.0,
+    344.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001834.jpg",
+  "sha256": "879cbdb4ef8a740ee6f7da00dfe7b9b8cbd59e3bb919074e0b73e801c3e02a80",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    138.0,
+    113.0,
+    210.0,
+    389.0
+   ],
+   [
+    70.0,
+    225.0,
+    120.0,
+    147.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001853.jpg",
+  "sha256": "f1921bc463409c13bfbe2db6691b53f464615c727564caf3b89e526f5e613bba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    411.0,
+    87.0,
+    101.0,
+    90.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001964.jpg",
+  "sha256": "e21ec66c98fdf2a82d133c64fd364155afc13204f8a48c1cb4b0df7be51d1c0b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    94.0,
+    511.0,
+    390.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001974.jpg",
+  "sha256": "799e7d9c5e6760af0cfc4b03dee9025050cebe95a0265027b66a8731f5c6b787",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    26.0,
+    511.0,
+    304.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000040.jpg",
+  "sha256": "a3c42de77a1e0d4b9a886001e68ebd740b6ff9ff55631a6fc2531ab38cfba797",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    95.0,
+    511.0,
+    377.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000234.jpg",
+  "sha256": "42a3bb33c71a66eefc4b82eae3b4bcda42b291162cb3abe63c5c0044b7fb80bd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    84.0,
+    511.0,
+    289.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000296.jpg",
+  "sha256": "8ae603589d31f2a8eee4b850970e70ace6690b51b59751b508c0cfee9de2e3cb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    219.0,
+    77.0,
+    144.0,
+    86.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000332.jpg",
+  "sha256": "996188e1f34f387eb2217865de36ae93a78f631a1aef0a43426d8131e65de363",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    83.0,
+    274.0,
+    310.0,
+    238.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000397.jpg",
+  "sha256": "2d04cff88145b65250ee5a6f7946b2e3e04eefc4d7bc7284ceb939f65a41c53a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    181.0,
+    31.0,
+    59.0,
+    44.0
+   ],
+   [
+    222.0,
+    1.0,
+    94.0,
+    107.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000553.jpg",
+  "sha256": "2aaaa793af08af3e25b7a0c78f1d6256d2d45e11d3ff4c362a6a310cc57d556d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    57.0,
+    204.0,
+    265.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000648.jpg",
+  "sha256": "e869b5217e3cd2c6f0edc360be0ce2aedf13687684f36a7cfb841d9ba5b1cb0c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    87.0,
+    416.0,
+    319.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000707.jpg",
+  "sha256": "1f287e53b912ccbc0fb31489682df5fec91254b7582b2297179df6bb408e4acd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    101.0,
+    511.0,
+    373.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000801.jpg",
+  "sha256": "22e43e206906890c1fcf5361d85f4c962f3c2208acbd6383d02bf0b5d95d6912",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    249.0,
+    81.0,
+    140.0,
+    83.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000936.jpg",
+  "sha256": "5185353126a06e22dbcecb8bc461c44be71b5bd37024f4ec628013872f7db79c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    139.0,
+    70.0,
+    373.0,
+    441.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001040.jpg",
+  "sha256": "f5770ddf5d98c122bf0f9791ca43ff3d99d647791d30b142cb618e73b438f0b2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    292.0,
+    459.0,
+    154.0,
+    52.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001050.jpg",
+  "sha256": "c4a126acdaec5815e515d666115e1eb4c3abc616d575af31f4e6eabebfecbabc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    94.0,
+    511.0,
+    366.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001077.jpg",
+  "sha256": "5da5acc9c46df21bd20d3bb30527032b2e81463e32a52422d2002961f5c18cc0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    92.0,
+    511.0,
+    374.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001107.jpg",
+  "sha256": "61e3a22666e3dd2d471d24618b0c9f7a587fca802600eb78ec81f55192637ac9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    40.0,
+    119.0,
+    337.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001108.jpg",
+  "sha256": "6f19f9d73d787643a2159db2f49ce7b7c647fe5c8c2657665d75a9a0c88f6a27",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    53.0,
+    32.0,
+    51.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001233.jpg",
+  "sha256": "71d22086b82e5ecdccfa6fa2da1095e5c0268443d5c67919b5022c89f81f7b09",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    39.0,
+    1.0,
+    104.0,
+    40.0
+   ],
+   [
+    13.0,
+    1.0,
+    53.0,
+    14.0
+   ],
+   [
+    75.0,
+    200.0,
+    268.0,
+    234.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001352.jpg",
+  "sha256": "aa18ff66d012a3edca5015f772b1d28e8fd88305c8823f611bcb5077327b203c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    172.0,
+    356.0,
+    320.0,
+    155.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001419.jpg",
+  "sha256": "d066ee9c77635e5143751db61f2cb6d999849a29fd2ceb79bae4feb0c2f89ccd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    36.0,
+    229.0,
+    413.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001513.jpg",
+  "sha256": "b2450791213dc633f793e41d977aa59d0ae33eb36ff52eb2d72f574c365889e6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    35.0,
+    279.0,
+    304.0,
+    233.0
+   ],
+   [
+    7.0,
+    1.0,
+    128.0,
+    66.0
+   ],
+   [
+    1.0,
+    6.0,
+    58.0,
+    37.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001521.jpg",
+  "sha256": "87209f590a36f100e16abc3eb65320cd691ff2a5a31f112daa98777d0eeb13d5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    53.0,
+    1.0,
+    90.0,
+    24.0
+   ],
+   [
+    29.0,
+    1.0,
+    45.0,
+    6.0
+   ],
+   [
+    116.0,
+    168.0,
+    229.0,
+    176.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001563.jpg",
+  "sha256": "a9c5c976774c4d489071d477d7e849bea1f3b713e49bb6a81e8999c9a4547541",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    46.0,
+    251.0,
+    134.0,
+    156.0
+   ],
+   [
+    121.0,
+    131.0,
+    204.0,
+    380.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001631.jpg",
+  "sha256": "4e02fb8b35d209c27cb5ce7c8d41fdfcf0dae31e839587ed7abd0af957ad8b7f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    48.0,
+    97.0,
+    250.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001644.jpg",
+  "sha256": "196675d24fb6498d88ef6078f7a29184baa638a38cd0eaeab14bebc1445a70ba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    131.0,
+    1.0,
+    169.0,
+    95.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001704.jpg",
+  "sha256": "75f6ce42e0660d8789a92d887eb025c348c5205f2f23e5235e994e669d9ab60e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    45.0,
+    344.0,
+    365.0,
+    168.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001709.jpg",
+  "sha256": "6c94d3f30e5f8daba9715e3a0e4d3cebc04f79a968886c9a480e3f6336f96986",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    27.0,
+    1.0,
+    106.0,
+    46.0
+   ],
+   [
+    3.0,
+    1.0,
+    66.0,
+    23.0
+   ],
+   [
+    54.0,
+    233.0,
+    300.0,
+    279.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001739.jpg",
+  "sha256": "8027baa5f0a7a8fe3728874be9a287835b369e71f46b1c16cb177d9da4c0f3a0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    5.0,
+    1.0,
+    127.0,
+    66.0
+   ],
+   [
+    1.0,
+    4.0,
+    57.0,
+    40.0
+   ],
+   [
+    30.0,
+    281.0,
+    306.0,
+    231.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001815.jpg",
+  "sha256": "f196b32d0cfc6ddeec82b90b96da0a60f125a576cf6932a31e679dd4b2cb5df4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    89.0,
+    274.0,
+    358.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001822.jpg",
+  "sha256": "c79d359a85cc633206d9296b6a272510be0b9d5267a14390999f3a17e2c5698c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": [
+   [
+    1.0,
+    401.0,
+    128.0,
+    110.0
+   ]
+  ]
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000005.jpg",
+  "sha256": "bac7e6700f1edb1b3f7a6b05c4ecd104ae7af0d8b97374fd3da3f59cb59c9630",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000013.jpg",
+  "sha256": "47dc8f8f3160b52b961b9962fc01f0146f1cc8703dea9d5e3c463cbd421d9684",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000041.jpg",
+  "sha256": "90968425e3bc60c7a2f7dda361ead6c0bf9b4c39e1c1c57e3b5de1f5a7580599",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000043.jpg",
+  "sha256": "1acf33f17aaefd7d6707a168b7abc143a635ead4f2341543be5432d41943e903",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000044.jpg",
+  "sha256": "71bba4eda76c2cc97cc047f40e60b9233b29b20515d36c65587eedc9984bbc52",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000046.jpg",
+  "sha256": "9ce5b112b215daa6f1645cc7dbdf9c688b7c3375b656d4e6735a04cc4b72ea67",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000047.jpg",
+  "sha256": "2ca76d9836346c14f9638b2e03a31c3df58b4e67500b1e15afbc4bc28073bb0d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000063.jpg",
+  "sha256": "20b0bf76ed94055300416f96d75d8563a0fad7506dad78c47233749b9d57cbe1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000066.jpg",
+  "sha256": "87e09c10ae897828b8119150679af66fe308ee8f8fb720b8f5e1836e448b3bc9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000067.jpg",
+  "sha256": "dc4715478de9f4e3d7d7d0970e064c4b5e7d8fb5523d279f26041946420f0df8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000094.jpg",
+  "sha256": "52e9b27a1aaca00bd2d07fad11f88e196cc0c2287c0dc0970349168cba818757",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000095.jpg",
+  "sha256": "5cafdd4e48f7b5f2de7675c25553bf3448dc7d561f8ca5d0ac20056a070adae3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000097.jpg",
+  "sha256": "320dede68a6ef9bd510547a70ba3e94cd8c5e35b4438706f28fa2294e09a0505",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000100.jpg",
+  "sha256": "37465dcc1aef82e39f0677d68981159dd59080928100450423e1fcbc64b08e1d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000117.jpg",
+  "sha256": "f6de33d12b751d012050f9c3e2d841bf34c61d6fd304c84342688fea38555add",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000124.jpg",
+  "sha256": "1ae0e386972dd73400a1447e443468dad2431bc4d2d4294ab665f0feebb3d7e9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000126.jpg",
+  "sha256": "fe85274e5c88c511562b747fd9d06bb7d55601227df3983b305bccac5fc7c326",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000130.jpg",
+  "sha256": "342141d5967d2c8dc3184dbe8899479af74ea72581925066da6620b1c7798ac8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000131.jpg",
+  "sha256": "8ecf293767f291ead48e4e6b6a199e4a62a6be1632b3538f288ad51c53673fdb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000135.jpg",
+  "sha256": "538b8a60d076e519128f799ec88784ecf30e57b0842a7ae98ccde4997c8a545f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000137.jpg",
+  "sha256": "06b9ccfad2ef18bf17ac228923e3e6169af12e02e014db332418061c70b41e50",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000140.jpg",
+  "sha256": "2f7f2caa70182b684d5612ef7dc2cce42d0bcc076bbe1f501978c40edc65c09b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000144.jpg",
+  "sha256": "088efe264bcecf6ff1d9f1feb054b26da9ba81841b1d5fb3ba87244a174d8075",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000147.jpg",
+  "sha256": "0c32f3d9f5a844e4be859d587acef9c4064be7dd94abd7c05bef6d05c4584659",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000153.jpg",
+  "sha256": "fb965b8f83bf93f1e3b7ecf8dde57033c1eaede4bc8d6f1d0a6e9926e3ef3b88",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000163.jpg",
+  "sha256": "0fcc4d78cc0b81596656975630742c4543c0c25b7cbd567e75227790a1ece9d1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000170.jpg",
+  "sha256": "2e8ac28bab7fea431e0f5cc810b241b58b03ae0aa996c43e7c99b682d63ad47e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000171.jpg",
+  "sha256": "c2528749be4b51f43b340c57d2a8242abcee59849803611bd06ab5385b1d0303",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000176.jpg",
+  "sha256": "8cd528a513d9b3e57c4f8842c53a59998ddcb18dc091fd7e0e95f1e8bcb08735",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000181.jpg",
+  "sha256": "b61bdd9c03b90aaf19c1b4f4d7f4dc5cd7eda1ef133cf0502a16c53e0b0c8ff2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000187.jpg",
+  "sha256": "a72584032a7c97c40b303bc524254da0f4ae3cce9c9372441b1f87bf8e616eff",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000237.jpg",
+  "sha256": "a8d3ba51014cec00ea3bc36a39de647a19d8a75263de035f4f5a8718e1131daf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000246.jpg",
+  "sha256": "75ae49a14208cee12d4c3b8e27d6a4233a5d546ca8e7aa42d5df4ad4a5960b09",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000277.jpg",
+  "sha256": "e8fc5990e69a85c9773bf9b80c1484db5c2653acbe13a5116baf750a41a1091c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000279.jpg",
+  "sha256": "32bc810473a60d6e5831d0b5aaed86de28110a91fda87ccd1e221259e69c3b96",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000287.jpg",
+  "sha256": "f8f61d490db2524e9a47f483c9512fca466569cc0b308b9e8f7119597bac9175",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000306.jpg",
+  "sha256": "289d3bba47b83876fba1efbad3d7897e3720202f11a75bb8a6f5babc6f2d4138",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000313.jpg",
+  "sha256": "a504957f3fe4412ce0a8bdf3b96f2e63cbe0b22d38750145dca93dde1f11cdf3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000314.jpg",
+  "sha256": "f23917fa423521dab90c040d868205671eb9f83ed69a6183526ea7e23d64be06",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000330.jpg",
+  "sha256": "b2740c4cbf5b024724476d955fb876c0e35e147959db6423f4793876dcaac0e0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000351.jpg",
+  "sha256": "ceb4535ae168f1a7449c4e2dc7357439a87e69cc45f406446c77549cf368f53a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000353.jpg",
+  "sha256": "ac920cffeaf64207bd1f082336d5ee1350c72411448704c2c84f8c915f91bd11",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000360.jpg",
+  "sha256": "d9de180900688da0aacfbd6a673c4386f7ddabd2df9d39e7a2c5b489575e3603",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000413.jpg",
+  "sha256": "38b53a3534ff7517de98bdc5fa047028f021c40d1365605de0b469b340420c72",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000418.jpg",
+  "sha256": "baf31224ecea6144eab9e7244ccb04a322cdacb9962c05012711815614b2fa1a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000424.jpg",
+  "sha256": "28302b36f7f0bb11a89ee9ded631c993f8508fc876d765eadb042492bbd7e041",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000425.jpg",
+  "sha256": "d5bf9b5b335c513104528eabd9d0b30bb23ded8b8d4a737f32e2411191f1e463",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000441.jpg",
+  "sha256": "e646f5b251e00923bcdba62c93c76321d567cb47036d8c6693d0f368ecedf5e8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000446.jpg",
+  "sha256": "adb6314dab439136442135c51d57c03d0b3034d3885b6d404d2d13730fc0adae",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000447.jpg",
+  "sha256": "c5e93707b6af9eeaa948a0ea18b42f3a7b0b2d72aa846e1cdec73b56f802edc5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000453.jpg",
+  "sha256": "85e3d9f82bcabf76abba7d12df14c1be18232c97fdb980d5aae4664be38acff6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000455.jpg",
+  "sha256": "09f29fbada5c584c9e7e0a30120cceae479d446d853246dde64886725cb059bb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000456.jpg",
+  "sha256": "8cdbadbb19345d5e22df6259c311eb9130f17f50fe141d960e4f6d5d462e4233",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000467.jpg",
+  "sha256": "93d11f80630fd3ea057033db5fc7a67a543590899b69a6e54ef4da3c14edd3c7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000475.jpg",
+  "sha256": "53b2167216825f28d2e7660f903162fce704b077c1b151853adfa7f9b07dabc8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000483.jpg",
+  "sha256": "6a114ec8debd6a8f9ae16d4bb8b8cd5d781269c408726060789e2ab2f8d110db",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000492.jpg",
+  "sha256": "eb0daf0e6c5c018a19b733082e9c76cca75b17985a7f3c4b62dc7b35c68263cf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000497.jpg",
+  "sha256": "1fdf531775353594835e4c082c3c78a8aca38358344df0bba37636ce316410ad",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000499.jpg",
+  "sha256": "f9efeb80e658105b2a9fae3fa4daf28926e3d2ee9e4e5251a68ad0fdbfe1e317",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000500.jpg",
+  "sha256": "83a5d6b96f76183530d34d94081db422854c9a7e648a28925fc24067473a68e1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000514.jpg",
+  "sha256": "a123c064f0fa466a242c999eee424435a9990355e4b3e16a69e34a38ea34b5d4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000522.jpg",
+  "sha256": "4a99a00de7221b128a00aa17ea6403299922885b77d3a18f725b3d872bd40844",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000526.jpg",
+  "sha256": "37057b7b36b54abafa19de64cae1e20eae0fb92d73441f888294c824bf4af282",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000531.jpg",
+  "sha256": "2e22d8b85b5e1d25c21e449bd7b12ec4386063da004967bed0d297879122e79d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000534.jpg",
+  "sha256": "51909d4e500de8884a927fca5d666436288d8c844eee7e06a1e37194575690e2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000536.jpg",
+  "sha256": "c098a1bbdf8533a1b50077680361b356e5bf9eae2874d3be482128ad6dc9d3d0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000549.jpg",
+  "sha256": "f90e0c7138a52008e5dc9b8374a47c1b769e6452bdc520eea9bd6167755ed709",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000554.jpg",
+  "sha256": "2acee26cdc1a374c15556b6ba0d0362bb13c3978464940c0ff14df387cb7e7f8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000557.jpg",
+  "sha256": "eab77fe77d50dcc98ec6e7544bfc04067b944c1e79c3582cdd7bbe26e824ca77",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000564.jpg",
+  "sha256": "38c1976242d3c9966777ff5da2163055da660ed9855b8fa0bad5fd682feec294",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000568.jpg",
+  "sha256": "9f47581fab60d220f311a4360c0b9b29cc4670d8094fb858db3fbc505c435c26",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000572.jpg",
+  "sha256": "37007896bde253b3bc014eb77675e13f865d2970304e10bfdf74a669dff4022c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000581.jpg",
+  "sha256": "57f07fac974f3f3c1bbb0c253d69693e061a7acb3a3e3253289b29da3a123f55",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000591.jpg",
+  "sha256": "2cbe0da443bbaffa7391d610d26b4a96ea0072b858dd12125f3374785bef4b27",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000592.jpg",
+  "sha256": "dedc135fe01802037e0786dccaf4a215f69ad1a5958454546384b51ecfd46d12",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000599.jpg",
+  "sha256": "dfe931c7526544093a0b23ff938938baf3c6be035c0271d30355f6effd2608e0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000600.jpg",
+  "sha256": "abb89a16b4e15d2750ab5b65d81f2c51ffa56cf5cbd68ac97f9e7e34cdae4d9a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000613.jpg",
+  "sha256": "a9f97492b4c97a1a8a6afee45da4fd111b3565f66c45619768a4ddcfa0c7fe6e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000614.jpg",
+  "sha256": "16f83f13c863f717e108ee839cb026b0e6002507181f3d3f250901c1f572224a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000620.jpg",
+  "sha256": "14d5ac1d53c23bec36b1d6a84e295526d7075ee67277dee2ef115e098dd9c4ca",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000626.jpg",
+  "sha256": "1e141cb3282d20cad5abda937b5fdc4c9045f10837ebf9bacf89927c6f31c963",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000644.jpg",
+  "sha256": "fc2fb9cb774d9652352ce5eb3648a5d5d00236b1cb656f5946186f4d81ec0559",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000652.jpg",
+  "sha256": "0808ad0d9d1e1638be00d53de75e4fd9e26cdf0943a2199681d0deb45695da52",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000657.jpg",
+  "sha256": "f56b740b1745d76e9bdc323dc0b525c6e18890b540707249199a27fded374269",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000661.jpg",
+  "sha256": "43d28f7225f8f953cfea750f10ae1f088b90cb6065bb947c1304f6bd120e4f9c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000681.jpg",
+  "sha256": "d4f89366384bfab747a5b742de208e6795d412514b6790ef429209cc57147b84",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000684.jpg",
+  "sha256": "06514b64d35ff994c478d3797e25180cf34556f898514d90734356ff81c5d19f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000690.jpg",
+  "sha256": "a4e7c3a71bafca60a3b4ff1a1125ece9b6cf8b2d098c9316fa24eb466f1af983",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000695.jpg",
+  "sha256": "bc694cb12bb5b9fd042b769a48650e2d4acdfacf496493babae162efc0cb1043",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000701.jpg",
+  "sha256": "ca352fabbee791a3062fcc5537510b95c5f70974932085ddcded435daa7ac472",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000704.jpg",
+  "sha256": "66f7850c41de79ec9da1c1d49293957394ea78615f2cabe2b147b06fe7043c39",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000705.jpg",
+  "sha256": "3e39825afbc3a960d564e7c7fae6291256bc23ec7848288961947c2372a46166",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000712.jpg",
+  "sha256": "9f3c3ae63c5a2cccc44c491683f4b1fd223bd098d5d7f105f6a075f9b5c2d435",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000714.jpg",
+  "sha256": "b178e0fddb25662cf14d505cfa33db720e695494c158fd5bed6b983ceff2565e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000715.jpg",
+  "sha256": "553c0c5f60e4a36ac4370426012ee38f9c68690a2077f00f3fa1df34f9bc35c4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000718.jpg",
+  "sha256": "1088a39d22caae9bee965de9b90f231dd244a3a0364521a7d1d6ff5eea7db0da",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000724.jpg",
+  "sha256": "2c93d7ba2c6a39b82bf37bca46e04177ee1b64fe3c031b034422658b89ad9980",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000727.jpg",
+  "sha256": "997d37059a2af6dcc5be4a5beb361390567cb25871299c3c0d4b2ed2c3b5f4d7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000731.jpg",
+  "sha256": "d68294014f9ea4b55555e92a07de21eaa0c45cf001a95512267ec49297483095",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000734.jpg",
+  "sha256": "8bb69178d92b2be84e29fc5d69a01dd78a753f108c460731a02f271e18080e8a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000753.jpg",
+  "sha256": "2b02132a98e8933bad771b8aab13eb5d434f821c50cfb63ac584e995b9168fda",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000767.jpg",
+  "sha256": "c49d6597ffc14c750b0e2e935d665a370b26759e48f98b496f979c3ef59d54ec",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000771.jpg",
+  "sha256": "5eff721949a60bcf866f8cef77706ef16b7330b0cac4d55bde5d01b3d51b7461",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000776.jpg",
+  "sha256": "86eaac620ef63051e345b8ea4433897c304aa05dfe7d59ee7103326bed2083e2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000797.jpg",
+  "sha256": "5583fbb03b64220403fc97e5aa53704517dc74abf1578fa7931516f5a0bfd771",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000799.jpg",
+  "sha256": "401de6710e23163f9cc544874d9dae7d145c05df3777e7bbeb0e5bd346d43dd9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000818.jpg",
+  "sha256": "9ee30edb643250db493743dd1409472b6ad1f9134e6fbee428fdd76ce2d16c72",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000829.jpg",
+  "sha256": "55beb1baf691b1aacfb6a15bedde278f374285ac9034b08cc49afcc7225019c0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000833.jpg",
+  "sha256": "7638711d6f82dceb6f02cd54b79588a51a3e641971f3dacfdd881b870f33b358",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000845.jpg",
+  "sha256": "04f8a79720fa428163173a2e261e972f5597b042e3cbbf158acf06aedea029ec",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000847.jpg",
+  "sha256": "cc5f1010bc0fee1ff94bb0326f9081769a802c0f44245290c0de98af0269b5c5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000851.jpg",
+  "sha256": "39ccc05f3edab961f20e74765b8401df868fb2cca213ef0ab9129c579bbed9ee",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000855.jpg",
+  "sha256": "6b5cd0fd5a0b749fed0b8f48fd22ab7699f6cb31beb8619109500cbfb4168e21",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000862.jpg",
+  "sha256": "593400f1fb77a71727d2924a30e1a7700a39783fc5f5eec46cf29584627ea163",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000867.jpg",
+  "sha256": "97b336adece9a1b415eee295d3d77c6f05c2b44dc39cb38916416f04eff0769f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000871.jpg",
+  "sha256": "8e2d46506c8949505b5e5e1b93576b3cc637d695c558c96726ed47fe34c523d7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000880.jpg",
+  "sha256": "1ef8bf3642ea4066da6483c468472c754883c5917b5f7d8d54c3b879588ad1d3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000885.jpg",
+  "sha256": "964ad920a0d4efbe3af755be068620d999ef617a35cc05e3a614353ef8f279bd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000886.jpg",
+  "sha256": "13ffb7936d2864a6ced56a026b0dc493ec8acb0c3fa581d60c9d2bc95d724166",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000895.jpg",
+  "sha256": "d29ef1ea557bf6d338c43d8d04aede2893331e47261338fd23ca7ba9a9420eeb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000897.jpg",
+  "sha256": "d3d68c8501c370ca8b286867c3db1610d605b8590b12dc2105be31e5862f652b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000912.jpg",
+  "sha256": "fee2d4736d2d5a85efe16bc98bb42d53d0816ff44b47127609121faf3a718da6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000914.jpg",
+  "sha256": "80bdf3f5caa4d577d54115d6b02f6764ab103f03a961004d195545f311bfe688",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000921.jpg",
+  "sha256": "498ffb737ff968cf3270ebcf7264a356679e041a708172db56a2bb430a25a795",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000943.jpg",
+  "sha256": "638bf5e0c6273db9b1abf8b75368d65e2b6239d33a7bca3b5e6bebf1d3d7c1d9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000952.jpg",
+  "sha256": "b4ef1b0e6f0187711fcd10124872fed260fce6c905b51c34359833a8bb443d1a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000961.jpg",
+  "sha256": "8cf2035b68ca74004e755db22b6f19d844a96c50b64a6ada2e4afd4967568208",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000981.jpg",
+  "sha256": "71c05c1ab62c77aeaa8bd241d33483a3d3ea2966b855824168424bc21cb35634",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000993.jpg",
+  "sha256": "757b85794ca390ccc0652c5dbc56286537fa87d008ef8b9ec900b3d6d018e45f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_000997.jpg",
+  "sha256": "642c89bd84dd6ef608cc3f6071eb10897def5d583d393af9536feb28d8c23a33",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001009.jpg",
+  "sha256": "aac7c2d27b333c5e1be56de29197ebfb43ce05418e90c8da30e04406a10aa343",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001017.jpg",
+  "sha256": "4228028e90217b5ad845ec0713005f8e7bad7b89d90e6a7ee3ec8d6b82dd1086",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001026.jpg",
+  "sha256": "27e706342cc425cb9793283af424e713ad79e269f1f8051c0d8cc228d7adedbb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001037.jpg",
+  "sha256": "85da321206764c699b45c5ccfaec1ddcf1b73780e7716d82f58c3eaf63cc8bc5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001054.jpg",
+  "sha256": "1b575ed8c645f1c9033325625c92785ba84fc86a6b4739b34d0fb2f9418a2409",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001055.jpg",
+  "sha256": "45542ad6e0a6e41c39a221b84816a38b3e5826f7469faeac2509e7351b294f25",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001058.jpg",
+  "sha256": "77aec55af894e16c35325f7953f8fd69b84851b12bc95f37fc69495899eb2d71",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001072.jpg",
+  "sha256": "1ff188ef82f14433ba2ad448b1145e10098b82fbd596072925a6058433d8c8c4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001079.jpg",
+  "sha256": "4239d4d99412db31d1d7e6247742662efe015c539c9b7088253e2740e8cc26cb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001087.jpg",
+  "sha256": "912e47f21fbf249fa57c4cb48f588d6e636f5c84a644a8072d5bd8987403c139",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001088.jpg",
+  "sha256": "1eb46ddf0c3d16725e2504d631edf6d45a0f82d3957cce4d13ec8d2cc62121ee",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001092.jpg",
+  "sha256": "a982d0f9282a7af5305c829ea48b49fae64aa15337c110887a89f6d6bc6ef195",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001097.jpg",
+  "sha256": "2f38ffeefbce42fdee12033ddd020899efe2e02bbd53fcfb97710e8768a6c774",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001101.jpg",
+  "sha256": "51ae0860712dda28d67ca6f020f01484b9fbe83342d792224b79cfb8e6c93b62",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001103.jpg",
+  "sha256": "41707932cb9f1eba719b5035bfaf64b55fdfa91232449d05d7037a0179e381ce",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001106.jpg",
+  "sha256": "212ad0faf50ab090ecca52689d95865547ec8eaac7e396861c797804ac7f4eba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001128.jpg",
+  "sha256": "43d65390fb10d2b10997b5bf897be495a902d2c214fe0299ffa9d481f11ef65b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001161.jpg",
+  "sha256": "92e8cf9d07abf0ac42ae9608e6e651b41be2508808698ba03a4aaea7a42c592b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001167.jpg",
+  "sha256": "50e731819a0f0d194be2346ff5ad60895a871a1ac5bb9542b1956bcc11394f30",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001178.jpg",
+  "sha256": "6c3295989052b9bcd08bd3c80ff1806d04c8bcb824c7394ddeafb81babf89b36",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001184.jpg",
+  "sha256": "c6a2a3a56e5062e3e64ecbb9c506f14ba842e78bb4bc60119a43af3be5589187",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001187.jpg",
+  "sha256": "fdf741ddfe34413a8e540477237edcd03fd03202cf06dafec49e497e26bcaa5e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001200.jpg",
+  "sha256": "34b3a534b9e1c67170dab98d8061d3e3a75199b2535ab373a82ce6c04982d455",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001219.jpg",
+  "sha256": "e61a820d5933d20ab9433c9fa9b05a5241ee0427aad889b74fd2fd7f9402e170",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001234.jpg",
+  "sha256": "fb44003338f17e4f309ffabb257f51e18d24bcba018764fa1570c27af527372e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001237.jpg",
+  "sha256": "4561a811c7612988974e89b148c3f4eaf5a96e8b6df7a0f6b83bcf230c86dfe9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001239.jpg",
+  "sha256": "a9c9aec9e13e4637ec8d70e7fcfed49eddad866df6741703bfe85f0511e5c1f2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001242.jpg",
+  "sha256": "3155522213af39a363e1111e9f59e8a04a81d8e759c95429aaff4eb661193419",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001252.jpg",
+  "sha256": "d267c403765c19361a24fd48f947da8598a2371e3294bbe670c0bdc8b715b49c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001272.jpg",
+  "sha256": "4985c6682a5cde42941eebf4bf4f169e2a26da857710fae3dbcbacd4e9030ade",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001286.jpg",
+  "sha256": "43f4f459412e594e6ab4a912a7ee78652885b3020c757a6af11cda7f245241a0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001289.jpg",
+  "sha256": "be1da59940b29792018627f36dfbf044056e9ad975762919de5afa5706c1c2cd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001296.jpg",
+  "sha256": "eeeb69b0c47e860580c79e8e027d11f2d5e756ee932975c35929a9349ad28dd4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001297.jpg",
+  "sha256": "c5937200f790d038a1d288317d13eaf0058d409a9d04960ecfe58fc8dab4e691",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001304.jpg",
+  "sha256": "27795ac4565cc2bda2f21906f9fa3d2216752ff7fa2fe76009adb42d51753511",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001314.jpg",
+  "sha256": "44a7b2153732373c781e23d3c6f7a73a4cdb458ad8b2e7db0b08f89682d1370e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001324.jpg",
+  "sha256": "35ec97eae952c5519f0470385e3d370e764f6bcb7cd6d953535ce69338de6705",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001331.jpg",
+  "sha256": "30ac07967f2255850f58991b843f6dd876425b92ee857ebe9ddd6d42e0f46b52",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001334.jpg",
+  "sha256": "2eb918deaaaa6b49b9c3a49c27b07b548d41fc2b7e8c8863e2247caee7acadd8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001336.jpg",
+  "sha256": "c6640c42ee554be2c6bcd12eaf8b658adfc9f1d60cd4ae146d0349763710626e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001339.jpg",
+  "sha256": "41d909a6bd84602b2b919710f39fb5e1c27e10ccdd35412372e2b931a0024111",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001345.jpg",
+  "sha256": "6ae6c4203d8e4676cfabac72c3b437a7ab0e61961964418afe26089f2a684833",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001351.jpg",
+  "sha256": "582d69d56b1d3a94db7ca0f7de6a4bdcf76d7391eaba611a93f19e471cd79049",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001360.jpg",
+  "sha256": "c74b0047f812d7a9943d6763139c817e542a3f97ac0f1c8d9518f89dece8bc6c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001368.jpg",
+  "sha256": "49b26a2182820bdeae42098b3648047bdf10a48288ed406f8bd17ce4e23ea219",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001371.jpg",
+  "sha256": "8518b2f1ca774682eca3a9dcb0d93d4fcc2d64dce6b1ce61f101e075172cf0fb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001375.jpg",
+  "sha256": "005e0e4f1dc5291df812d8ad09796a2d14c6b33fb22a62f63d1737bf139604b9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001386.jpg",
+  "sha256": "2e0e63f100af6f166987d73d7c7a1249175a637989e36895429f628fde296466",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001391.jpg",
+  "sha256": "7c0b2bdc6948393aeb932891a991dc5113344a8f8cf7751c7173df34a1cf4aef",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001402.jpg",
+  "sha256": "345fdf813995edb0e6053fdca05573f31b53b6f307febff040b29b1576302c57",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001407.jpg",
+  "sha256": "6fd1eac7acd408354c82fab899a2fcaca3f0df8efbcfc90313810e7619569597",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001412.jpg",
+  "sha256": "ac2a0de9d38327084c379f4ef5b9ab142fbc67b65c97719518d3bfd68794ca40",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001428.jpg",
+  "sha256": "03e68b294ac9302a55aefe10631d8ba231b9d73f87ac56a839bdebc907f6e25a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001442.jpg",
+  "sha256": "bcaae141b26816f55c41c0ec52e1db95e45b94cbac30dba2212e820cd0b31fc2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001447.jpg",
+  "sha256": "8a266ed81d18caae9cea2c553998dcd809b8e45bca421f6c3d57226f9e1bf5dc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001449.jpg",
+  "sha256": "accec4a62522428a14f34bc43465d4b7fd134a3945eefa5cab8f9197a6258364",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001451.jpg",
+  "sha256": "67c07e2f7da61d128f5bd2a94f54069d31ef18995be10a021d34760900e7156a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001454.jpg",
+  "sha256": "7dcc85367aaba0a1f19737ece21bf683c77b511025f2470ffe52a6838277a64c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001457.jpg",
+  "sha256": "1f2313ca10b7496be5aeba803532d488e2f260c2818f0793d98b3d0ca401948f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001464.jpg",
+  "sha256": "a967f2001a507bc22165dd64b9699e439180b7f9a36b2106489b9f5ecffde883",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001473.jpg",
+  "sha256": "b02cac45612f0a4da4fca557e253982abd8c0dbe0e5eaa79839f1e7437b6bb14",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001481.jpg",
+  "sha256": "fb939a03a3b99fcfd5a9ca8bbef9f8c3d7411956dd0f15379adfc85e3c57c500",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001485.jpg",
+  "sha256": "81f6b39803ff807323167f39fe4b249fa83373f08a0b864a9b4294577d453355",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001492.jpg",
+  "sha256": "2d94b99ba81100f9d175b1fb203d1c39a9bc5fc0eab1253d73108a9ec1b3e1b7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001514.jpg",
+  "sha256": "aa95e5c1f1cc17bc45fe4e6805951138cf1242e1ce39bb29674096dde7039f62",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001515.jpg",
+  "sha256": "d34b12dcb556c0182ab46752db6351d80818d7ff63f6d450cc09f2d45a0c71a3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001528.jpg",
+  "sha256": "4f8a0ee30c75aefb059355fbfb2e31c13f4fd7783d0d716f7bf4152f36352c0b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001529.jpg",
+  "sha256": "5ce5e198b67e52d56105a62e7561c63b2cd445330f763110f442b934fa4fffab",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001541.jpg",
+  "sha256": "6c53d186c645ee3ec39ef74f87816b9f13ea0a04c1b57f44105ade68a611f5a4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001543.jpg",
+  "sha256": "a2cd2e5c1d22e0e786cd8476c98864cbbfb5b65ba87ac8c0f00f031723d68653",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001583.jpg",
+  "sha256": "cfcf63aef73a5c3c052f9b6249b4089facaa2bf5e979e6585a5fb18233fe0b9e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001585.jpg",
+  "sha256": "bfe8a306638d5596ed13d26f0cf1333273c24c65dd10b4539a4196ab016d6dd5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001588.jpg",
+  "sha256": "cb1eccc5f038a834e84af4d284f5edd0799ee2f83143969f29e24941b81e2712",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001593.jpg",
+  "sha256": "6a8eceafeb6e0c8dbd253f49d3807bbdad9b75fe86479e93b077378942950d9f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001596.jpg",
+  "sha256": "1142e4d5ce93cd42f7c2551e3c36992d4693fcda49c40a904238b4fa661881ba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001608.jpg",
+  "sha256": "694fab99975d1f9f31b81f1d8d0add258540dd366eae84119b9404263360e392",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001646.jpg",
+  "sha256": "b41394950228bc3a4d914cbabb3a6978af82c79f66af473eb9c9bc080dab4aab",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001663.jpg",
+  "sha256": "35f87d17c783490861a746c64fc3ff4d21392e99919eca921470d6cca435cb06",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001669.jpg",
+  "sha256": "9bc2fb2f19387df7c0bf54cee4e4d05563f310a35a53d0f54abd9f899a36d4b3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001671.jpg",
+  "sha256": "8caa2c9790619c03ee4b8ba3c2af502989162d0d7759d382460c550cc9c60104",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001679.jpg",
+  "sha256": "1fa9d34a9bf277aeff240908e1a01e31749b6ab5ddf7aee52fa06b2a7f52629c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001683.jpg",
+  "sha256": "4490b65b1d29f209332be0e194f01b3c36f9d6a48b958e32c433f03b8f1033cc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001706.jpg",
+  "sha256": "408e8e06fbafae336322a1dcc69eee45b7c12e982b89a03e12355034c1453142",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001707.jpg",
+  "sha256": "97a10a43459ef214ce32e01e65466e6a3cee01da577e6f21f87dc11cc37ec1a7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001718.jpg",
+  "sha256": "afc01e4cf82c97fdfc062c19f526bb486a1a362cb7ea860f78b274bd035a2aa5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001748.jpg",
+  "sha256": "23fafa175c8e1bef32788f7546ee0c617f8f78b8dbbd21e78bcee6a487773912",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001755.jpg",
+  "sha256": "5dd607339da86bcd13b0cdb67a5006a00b32dffc7403cc1b9cadae01e86b184a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001756.jpg",
+  "sha256": "69daf228b904146f35773c6daebd567476499d30b84177f761748e76493ef90f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001758.jpg",
+  "sha256": "f5d9bd575afbaf753b4a20b63bab07f539a53a68c072688fb4c57755972a18b1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001759.jpg",
+  "sha256": "b0a317a6bd20eee45eb2230f532d35b55160aa50eb998d4a314ea9dd0274576b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001763.jpg",
+  "sha256": "c0cfabc510cdce5b8f4437e68c845df9a1a060d2d2b18d774addbfe3d71e1104",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001769.jpg",
+  "sha256": "9fcbf5800ae0c8308cdc62cc400ac0fe4cdfe98a3cf6b2c1764876241a8a1726",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001777.jpg",
+  "sha256": "e1bd06e4781529ab12805e4502a3cbf9cbf04e2f435dba7ddbe034cc4fa05c4a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001780.jpg",
+  "sha256": "56b7dfc88a05482e74b35c87dd3d262b788989d67ef75407f4db04d9f527e554",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001785.jpg",
+  "sha256": "d9511e54339cb9e2d4dd1d918935bd638f40b82a5f9ab5652ea99d62305b68f6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001788.jpg",
+  "sha256": "99d314d836141b923c6521dcbeed651487241103ba1e35a1dab68c465836d4b5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001792.jpg",
+  "sha256": "95adfd2e3b1af6579bb14765113a2cead2c6642d7d9af17b571b5063b07ae3b8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001799.jpg",
+  "sha256": "8c63435b2751315fb5461b6b5e304ca36bccc48905df8287683d39f0fadea2da",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001800.jpg",
+  "sha256": "bd79433e21e02714907eb82a06119ee2e8d8ddafbc8275b98870675ec12774b9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001802.jpg",
+  "sha256": "2488ff689d3d4b9d19a0a4564fd43b3a78121c0eaf2c0e6eebeb53a251589f50",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001807.jpg",
+  "sha256": "db32931d1cca0a1832688b0496e21ceb6d286b67ca4f72aa79b4341282589df6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001808.jpg",
+  "sha256": "2cb33891f1073c997e828ddaf12b74500ad828139ae40470cab219f3ff10d6d9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001816.jpg",
+  "sha256": "d0a215d03ab1bc203ec055dbb2d9bbeb94392a50a05c410d84042d0c99abc6a9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001819.jpg",
+  "sha256": "44359f6c9c0f53c7fd9345732a5cbe134fbaa5ebe41eb288c8d380dc67f3be4c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001821.jpg",
+  "sha256": "44d07d19faf9587ec010f3ba3ba95fa1e223cbcbef79689557b3b0f25bfa32e2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001826.jpg",
+  "sha256": "91cba80402c481e0250fa3fa4e4838ba92417c4c3ffe521d7f605b6cd5c8a223",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001828.jpg",
+  "sha256": "d2d5649f2856da928eb12cba6292fdc29850d1cb28e4a03a794a42e3a5c25be8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001835.jpg",
+  "sha256": "d1bad06c32a18322f5190126cf8ad00686eea38e3657278877f56e61dacd8cba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001836.jpg",
+  "sha256": "1f33d97360dedf027a952afeff62d59237b98d6981045f63c9ece5098b85ac7f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001845.jpg",
+  "sha256": "d27cf2077684043050f529b56dee323eef4c0cd8ce2011a13c2ab24de58ced41",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001851.jpg",
+  "sha256": "99c79d9fdf9fe5df1c11db4c62574782748a4bcdaf91afdedffaf47133a36d69",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001868.jpg",
+  "sha256": "031088e448ebb505dbdf46f85613ab1782d1f115395ced8c83e6fd872532869e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001879.jpg",
+  "sha256": "5fec98e3f7ef6c27900530d25cd3cdc2e6b63aa52feb6b5ee7e058139f2d2ce6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001881.jpg",
+  "sha256": "a401f199bef86926c954da381bcb3e26884c05911f8f31de8dffd3205bc73dd7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001882.jpg",
+  "sha256": "95039496871ebd9c25a8b91904fd11c84815632e2dd45a932d2e6abbcd051d50",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001884.jpg",
+  "sha256": "e0e01957c771b9a0213a8419fb5e2104e8f13567bd23906566900c2c10cc9334",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001895.jpg",
+  "sha256": "6df2cf2715825d76a19d9ccab37a139d7c67f1b4ee5061e632aff6375aa81b29",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001903.jpg",
+  "sha256": "2271ec18b5e6ab9ffadf2c767a312bd375f6367f08fc253ca986be2ae6c4d2c3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001904.jpg",
+  "sha256": "9d7adb19def0e0c56251e259a18b2c7b8721e276de1b3bf19e4916f536643196",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001924.jpg",
+  "sha256": "a7aebf932e10a11d6a7b3bc864d1bdf2347d91ed4a454f2874555c427c7ac7cb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001934.jpg",
+  "sha256": "2f091e363a7d068164e949a18d463d15f16d2f80d2d892445e6394603c6b3b45",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001938.jpg",
+  "sha256": "878ac1919fb82a4c05459aa21c81829b259bb8696da8a2ce80ca35f4d3bbb475",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001941.jpg",
+  "sha256": "55c03ef08fc4233b5d268f19801c12574b18d51bd267e7f9c7d81a2012fd766b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001943.jpg",
+  "sha256": "f882b4e153c701357e5d681e17dd27f7d9e0d49b7c3e53f1cb7b49430cfa0e9f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001945.jpg",
+  "sha256": "821d42328093a9277e2b74ebcc72388f915fa6440dc90619bdb970cd9836b4ed",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001946.jpg",
+  "sha256": "5d6d7db3d54e690b0a22766c3b9c4226f9f0b913af208fd0e34342d0ebbb7208",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001950.jpg",
+  "sha256": "f13aefc189f4776d7d550c46ac1ea9abc179a85822e2d93f804bd6e3e0ff724a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/valid/shard_000/China_MotorBike_001960.jpg",
+  "sha256": "b3fa612d41d8711513da80858f39eb89306aa9c192e03af9fcff171e01d71674",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000003.jpg",
+  "sha256": "8776d54625ef6022b17f296c4e7668990d8cd53e7ca5140df060a6a17fe525be",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000010.jpg",
+  "sha256": "0a8190a7cb89abf586074d6907d2750cad030d26ba7251545307430f655b7ea7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000024.jpg",
+  "sha256": "bdc0c73dd6bc1becc6e81a37b9f4f27727f2b92362bd024b8d2d305e33ba49bf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000034.jpg",
+  "sha256": "ee39bef9c86acc33dcc84d024f18aa8dd445cd6ceb07cfd5f7e3d6244d32b8c2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000036.jpg",
+  "sha256": "ab2aaf2c86507d4148d532e35655384064c0e0a0e950419b99a84fdb7abeb6d6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000048.jpg",
+  "sha256": "6bc1ef8fc0577a4330fba1fffc9a67d4f503010f7a758a765ee6569e315709a3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000056.jpg",
+  "sha256": "2c66b4ba2114e3afec515acb29e4db2ac96ddc7451805be969f82c399948ea25",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000075.jpg",
+  "sha256": "b89216d74b57cb509ed9ed758aa884fc41b2a2da1bcf4c1a16eb72e810a7382b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000088.jpg",
+  "sha256": "e73034917e643354f144e667757eec207d90c46c89f49029dc7dafa02122db1a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000092.jpg",
+  "sha256": "c0233710cb5b484b5fca7ed6e855bf9c16ac401ee36ab847f38ec13a251dab1d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000093.jpg",
+  "sha256": "ee279e6c5e573f4eb4ea2721c224a4574dd92dc96a8c48f10d524e90efe6b964",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000096.jpg",
+  "sha256": "e3a64243577e9e09f8114716cf134e86f8859c65543fd4a9b42e398328744f0b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000098.jpg",
+  "sha256": "8e31fc180de50d453a2d5ce39a9e3b7b92443df7053a801cf639cdc049b704e7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000104.jpg",
+  "sha256": "08f62b7278a9fe74e9f6bf343d59c4470d67a6ec9cdaaec85fa7449bbf3803cc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000106.jpg",
+  "sha256": "0a4e8446980f37048f9e872bc48bf7518cf59771768b896cee2eea5ac224013b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000139.jpg",
+  "sha256": "a3edc92665ac238b07015565ec1302344e5ab5245dd0b016d754c6931a547680",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000146.jpg",
+  "sha256": "b42253532b3592a87cd2a83b9b5a3e318b9207a0c34542520151a95efd7a5a32",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000160.jpg",
+  "sha256": "3c0913c1cab9eb773ce28b54c983b1f12d96747f0278e19635f3898005a30a03",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000177.jpg",
+  "sha256": "edf9d01808dd2e34959eb59f61f29a15dd1cadbd90930474898ee94ff4259899",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000184.jpg",
+  "sha256": "1246ddc450a3ba86b6b877c263079b0672a09c87895bdd7fdc2582ea27dc6b94",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000191.jpg",
+  "sha256": "a1b1b8223ae528780da6be111e27ecdbe52180225bd18f9d21363ee178adecd7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000200.jpg",
+  "sha256": "e956ff5c4cdda57329d9aec4ccb1dedd1ed7bf8dcaa9ccdb86c97a0774e8deaa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000201.jpg",
+  "sha256": "4835c1d0673b83be37658e77d9b95edc5c9f19feceecb19d1e61a11fd1abe5c4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000207.jpg",
+  "sha256": "61e076d7af3c96ff983543f35fbc38b7d0d40ff41fcf31735e5ceb16e0ef4f41",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000215.jpg",
+  "sha256": "f7f52fafc7241210252fc070f42997c9be69ff0fbcf4191dba3a30b42314789f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000216.jpg",
+  "sha256": "234476424c764cdc2136e79eadf1aea8819f618511a35a7b135017a44f02c665",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000218.jpg",
+  "sha256": "aa75ad7fe9d23117c038e4bfe27097056a9a44f184fa978f9157c2e19794c647",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000221.jpg",
+  "sha256": "0c2c12fa9be7fffed0469150716c45747bde3eb425e74de3a9e581dedffb2ba3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000223.jpg",
+  "sha256": "dc4b430dedf32f6a1e9fee100b8c53b108716debe443e60eb4ad20acf5fca330",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000225.jpg",
+  "sha256": "2f4cebda199287f0d1ef254c837799fb06a2e8047c2ba6da4e4b315078137b8b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000232.jpg",
+  "sha256": "459c56cbdc46589499fb54a8dc6f47c5339ac3cce8c67b5cd6790c6a823f300b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000240.jpg",
+  "sha256": "3c358200712c7b08db5a23fc3a8116fb5bc6aff3cb9dabe7ea9801d93e0a1f39",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000244.jpg",
+  "sha256": "b2414d532d0bb51a51a00d02ac18862af9b91accb8baade4c02457e13f444515",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000248.jpg",
+  "sha256": "651c0ce04e0945a81140a93d7379b0e7cc763981cd34316b0ef42717b4662afa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000275.jpg",
+  "sha256": "d8938eccbac69a9be54d33a3eba4613f456adf70465fcee05bc6a6df92e1ee18",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000282.jpg",
+  "sha256": "6373e85df544261862f249f705636b1735283ee0a99ae4be094a8308b4933296",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000291.jpg",
+  "sha256": "478d95514cb5a007faf59ac57fbf51689f9539093e8dafca02d6d8ead3cb5b1c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000309.jpg",
+  "sha256": "ff223fa0c6ac88a5fa782295beaf80e642c509d3490bf0d926d2123ae4458f63",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000317.jpg",
+  "sha256": "d2700496121fc40cca907706e05c6d41a764dc9e56651dc878825ac0924142fb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000323.jpg",
+  "sha256": "d2b53ef8ec4b24e474bf1e3e4c97cdd3d7a294ca74bfa3275c110c77eefe2524",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000324.jpg",
+  "sha256": "06a746cfc19a819b1bb8d2219277210c3ba78ac17ac6c50be77d662f511d0b3d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000325.jpg",
+  "sha256": "5993c263f41e91cf222096bfb1bb5ca3cd04a6dea37a70efea64117eeaf258c9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000342.jpg",
+  "sha256": "fd3b9841dc07461bdaa016eedef9100b08214b939aa6369334b20d9caa20b802",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000345.jpg",
+  "sha256": "71874156f3145c7a36e1973ae023a9e415371622634c977c7e013e0c79e9acd9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000356.jpg",
+  "sha256": "25e4a3dfd355bab99f79b8e8cfd62c964fb441bf3f7a447dba469663b8651e0a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000363.jpg",
+  "sha256": "d2a3f287113bbd53984a1d11b606312895a41e0c37db744d160bfa6d873cfbfb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000371.jpg",
+  "sha256": "9161e8734dc0543771a079c8b134fe344b0865974042096ac3499395a76ec45e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000388.jpg",
+  "sha256": "e5af2efa19940d4ac4bbe4e6b3d83c87e52ae8c4663b1ed839729f3a0c887daf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000390.jpg",
+  "sha256": "684d0240553ebc9ea653b5bf41bc71693b588428a7f06737075b05bed0985577",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000398.jpg",
+  "sha256": "50deb6dfc6e9076a6fe2ac4a661c9af3ba1c647a6a63e3a11eaa1070f6ab3a9e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000404.jpg",
+  "sha256": "a7d9c0c64a7f9d9d1ac7d61c398081a0c75126fa70d1a8080c37414aa7dae199",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000427.jpg",
+  "sha256": "e136be8dc4ac2c005d51270cef6ea0810e57af80f061ad4d30f6e8c052e9a8e5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000429.jpg",
+  "sha256": "8638a33ace1f32885dbb0cefd71b21e7fde305e7ef64bcdfb262e477a82e3c7c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000433.jpg",
+  "sha256": "dbd85211590abfe53fc40a1218cf462ea3576989cd312a3f02b4451f2479cd4b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000450.jpg",
+  "sha256": "5f7d5426b2d2b0a08fd7fb675307c649b7e87dfa16687a432fab0e9eb5afb800",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000454.jpg",
+  "sha256": "a539f920b68cf172afb1c44af7d767773d4f139ed2b2705119457e7deac052db",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000457.jpg",
+  "sha256": "c8cbd9fdf2e5277238c8866215adc1ff1fdaf1c3e9fd940f7ca5841787d0d43b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000462.jpg",
+  "sha256": "cea072dab039bc82824a97c5ff56993a91ac576dd9d9a4b8981baa7d94fb50ec",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000464.jpg",
+  "sha256": "9cdadca090627b7faf3e9a652d83754204e6e6b53156776c6d9ffc62735b7df9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000466.jpg",
+  "sha256": "17b7b89660ba493263d9cb6de689bc7f8bba69750cf2feed5956fd447f55efb7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000472.jpg",
+  "sha256": "4bb64a638d1b0e4dc42b4c4f115c96bb3643988a28a44fb97de245c4e5b91e23",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000477.jpg",
+  "sha256": "3b2a6ed159e2c2cdda697220e5e06aed081aff90a1cf19fa3ff93f459734c721",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000478.jpg",
+  "sha256": "2cd0948b6d10ba5e61ef8f92372deb2bc1728afad661747095235f0fa90b36ba",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000484.jpg",
+  "sha256": "c5aa9d892b1b79fb3e0d8eebb1a0e032610ea03a53d08e79388b9a9ce6a23590",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000502.jpg",
+  "sha256": "201e3d079142ef70f1a7d8afb7a6e41b5fd88d7198312009a5f6aca859bbbff2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000503.jpg",
+  "sha256": "f007f5ed65cc5844ca123c66e96f087f9c70b092bf135ca07217fcc63fa52771",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000506.jpg",
+  "sha256": "c1b59ade565fa0a5290fb0358bbfa41db6efe46a08d318dcf6d0a11c3e94aee2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000516.jpg",
+  "sha256": "0d19ed6bbe00a89d8c8215e2adce9bd3b8c4dcc11faed4cb5cc72a9c93b23474",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000517.jpg",
+  "sha256": "05009277d89378ef4efee4ace8c24387332a25be40c813d8edd007c7db1a9d57",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000523.jpg",
+  "sha256": "a2a8ae07c7a4a7f721e038770aec35dc9e3b90fb67a0682d895a2f10465d3503",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000528.jpg",
+  "sha256": "d903ec78a2826317c0365e809c974d0257204cdf176516915ed8852d7c41fbb8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000530.jpg",
+  "sha256": "21383b54e5e14617cce52deca47ab254f62e0df6c29ff99526930bac16e656db",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000541.jpg",
+  "sha256": "cb7c2ca6c7eb84d1d9a18b886426d0cd147654dee32e6b83e2b8ff0e6deb61a1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000546.jpg",
+  "sha256": "da5d4d7f3dbcdb6bbba3fdc573b2dc80b5822686c5197783653fb05ac85991b5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000548.jpg",
+  "sha256": "088a685299909a3d8ef0cd8c6ecedefad7a5a096e1b5a8cdff0a33fbd7c6a29b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000551.jpg",
+  "sha256": "852d50a3d7ee4c5ac6ea11d3811487f3e5860b4f288e94c4e2912814c54ba642",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000558.jpg",
+  "sha256": "27749f633b28a7d997c3a8c6d9bb09fdff94d2b720055be38c0d0579a0b0fdbe",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000559.jpg",
+  "sha256": "026a98518cfe3f17bd0e6c86496f3d7735a3ce7f4cfea1cf97b46cd21a716fcb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000573.jpg",
+  "sha256": "656da521e95b931fa722b2c08f482de60ce0951ab4de512f8d83ff8fbdfc0268",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000574.jpg",
+  "sha256": "47b1c56fb531b2a5df936a3e012642f8f9cdcb394aebc1aebc53f028cd84cf97",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000601.jpg",
+  "sha256": "d9e40dc17f5fd84cb6b0e9e6b333dc6084d2da2bcf671c1a80e0b0e01cce0260",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000612.jpg",
+  "sha256": "97dcfa7a6447c8e577016b0fcf38b306d6927a7a973737b451017399becc6738",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000617.jpg",
+  "sha256": "352c717bc60d7b43fb5c1b30b0377b286f62a9e7ec7baee9427c26bda6fce9e5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000622.jpg",
+  "sha256": "92b6bc4eb5a8e15c0429d0594ea00d8baa29f76777cf5a9655d7f5b86dc9a5d8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000624.jpg",
+  "sha256": "df974e590cb193a7b3ca492193f2eca3f99b9feac167ab55b433c46505a5ac99",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000627.jpg",
+  "sha256": "1f7bd2ce8ec3b4ace0e3ccf7a3fdb68007ea0a72137c00e0bf4bb4f0bae4675b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000630.jpg",
+  "sha256": "2b0fa714f0a8e06ad02fbb97d6c94e270206f6ec625e1ab909329e7dcc3971ac",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000634.jpg",
+  "sha256": "86f8dbfbe693d52bf2a160c0d3fbd61d6f7c229ccd4e247600830ab624648d33",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000635.jpg",
+  "sha256": "54b951d684bb54c33063bc49863043cce93ecf8723a8895fb3c03ac09102553d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000637.jpg",
+  "sha256": "647b3a5cee89bad3ce2c9b83c9a591235e2059189630c9d9ea9eeec371b6090b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000646.jpg",
+  "sha256": "b3a005efee2aa2d8fde4ae3a8fb6900bff8bf26f5b178ca944222a143d8a4779",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000649.jpg",
+  "sha256": "d8df84f2d33e8724a905ba2da63358c68340d36aac0e0b5654a65daa2b51d7e9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000655.jpg",
+  "sha256": "f9b2c3c130f146aaf2a5b9456728ba2cb974481892bc21f91bfc9604247f3d9f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000662.jpg",
+  "sha256": "b71e14717455504f4c51a4d1afb4544d9d03b4ba4605b1671dba4a39846e5033",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000666.jpg",
+  "sha256": "1a3b01f9029d8b6da7e5dcd694daf4d57423dcadbd7f97ff151289b08822ba55",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000667.jpg",
+  "sha256": "fcdcdfeb0fb33ef6fe8a455739f39cc9dc465b598916c6edc1d739ee015ec933",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000668.jpg",
+  "sha256": "f316d540a17e2909603abf1082e51eeea0709035608154a4e6becd8d504cc041",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000673.jpg",
+  "sha256": "354ec58921cc8a55693178d934fb881173900e80157a82df1ed1f4d30e56fd96",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000676.jpg",
+  "sha256": "4776fea6d6992386c8240cb41c393b6dbac9f458a6f8fc39d93eb6cd8171d9e6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000699.jpg",
+  "sha256": "de6745fa2b209377d64209e52d97dd05cbcf6535dfa2c8bb3983eaf8444fcd2f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000702.jpg",
+  "sha256": "1b214a7ebee45ce95315a96f25d312f05c59f01bb3ff5a4aa045067be009389e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000703.jpg",
+  "sha256": "2451be8ec7d5f604256ca519d2eb7ea4a2674d003bdd3a5d8dd7b07250eb8123",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000719.jpg",
+  "sha256": "354bf5cf13ea492e5f3cabd7e6e297e604229a699b89412c94e49d3a3fc34bfc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000721.jpg",
+  "sha256": "c89cf96399a74cd56f9360be1f1cc1fe53ab79384322deeb8702a096c69e4d6b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000725.jpg",
+  "sha256": "e7e2e5857962e4d570a9c282999facb8d0d3ea46e16811f25140439212cd292c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000749.jpg",
+  "sha256": "697ef02fccfb3c59276a073ad60f6078b622fe57686f4836b361f2800ac73903",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000754.jpg",
+  "sha256": "b81f577767f65b20dd6641b75382dd68f0a6a3b8f72e56d6443f1d5ab01e8046",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000759.jpg",
+  "sha256": "1c23e61848b8cdc51648941fef118f41b13623f1c14a59e1771f896e2b8f3b9a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000764.jpg",
+  "sha256": "0922dd125d02c8a656bab2106a390d7f92e8e5513012d6528dd91708effd3430",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000775.jpg",
+  "sha256": "9561c848b63a2a82962f216ceb5a44a54fa2fc7a9b1820cadc8ea5da9a22d260",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000778.jpg",
+  "sha256": "b2010bff2f2faa439a6bfa6493b475759dbfd9845c456640113fea24d677105e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000786.jpg",
+  "sha256": "ad90c28e56585a0f7cba912f203ae137cf806ace8ba099ada6338c4a37e643cb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000788.jpg",
+  "sha256": "b4fbc1ffb04c522d749f6a5de209b5f3bc61de8c0147d372c3549fc12b5a4f29",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000792.jpg",
+  "sha256": "64acc6de495c09c52de17b8fb122fd1b9d035bd8274a2e4d8071e549c243ff8e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000796.jpg",
+  "sha256": "3a0e2a653573fce54a09fba129b52a0f5b8e5fbeefbc5728f1308af48bbf8d61",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000807.jpg",
+  "sha256": "9e12847647fdf40f62fcab44f45152445d863eed133488c3378119ca17aa6389",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000809.jpg",
+  "sha256": "53e579a4361dc98e0505cfef4d7c2d501786860a9a47498f94e6c876aaa29849",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000810.jpg",
+  "sha256": "e242e99540e3aecca94afa38dc5ec741aec07321782da37aa1d5f1bccfe493b7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000812.jpg",
+  "sha256": "31cba516ef3c56816268fc581ff0cfd0b9c65dd19d7a38fa2fef6bac040b4cc6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000821.jpg",
+  "sha256": "e89ba71edbca17c2daa74505828a19fca3c1b4a469718e7b3f0c018cc7d36897",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000825.jpg",
+  "sha256": "ae653405ffb9f926971e6ffc2cd0d06a7371a96a35a36736417343ed4a14b339",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000841.jpg",
+  "sha256": "ed444a63a7f1cd457065b764f3a3681ad9bd4c6895a15f43760744e22140b3c9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000844.jpg",
+  "sha256": "36d3ae28729918b0093caf5f69b0770316076979d84c6179b2fa363bd0942a49",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000853.jpg",
+  "sha256": "3359d1ad2ecb6335b554f9d740dedf4da6d3d9ef575b2e7a9711bcd64dadf7d5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000864.jpg",
+  "sha256": "b0a7efcb8618a4ca515e1e12099b80b0c92e9267364efc304351842cde889bdb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000876.jpg",
+  "sha256": "12cf27f93129d4415905b9f25056182f4445e62fd5cdab0f5fd798463b767124",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000881.jpg",
+  "sha256": "917ddd81ba69d55e56fdf9fa67781f3c5435ca32e0f81a8f2c25ee96a266ca79",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000887.jpg",
+  "sha256": "7667068f84b2b1d6a49b27155f52757ace3d51f9741525be0e8b172226e75137",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000888.jpg",
+  "sha256": "3daae7b3917e319abc450055549fe30a55101b048021bb7a413683136eae3efc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000889.jpg",
+  "sha256": "0d59bc9ce3a7af9b4f59de89cf5e601f754bc6a5accde75891372429134f1467",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000893.jpg",
+  "sha256": "79f3be9b0d8fc7f7cd2e84a792204e318d01c1ef0af697eda12c16d056ec2400",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000915.jpg",
+  "sha256": "53e5452e3a7b4802bf8993da1d5ab2876ff82c3ec7e91b6c32c724804c30a34c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000917.jpg",
+  "sha256": "cf6d03fbe20a57a528e0750a5e3ea893c0b383017ef3aeffd69c201e91e7dec7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000940.jpg",
+  "sha256": "ce136d256879c29a3e95b85567f3718fee7d93a7c50e1f222900b192d593cafc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000948.jpg",
+  "sha256": "a05fd59add73666926599056253010a2a4c5b1d6eee81a2b48f897a35a02ba5f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000955.jpg",
+  "sha256": "8c5615711547d39f16b36c24cac4cf6769fce06093c898d213faad795bd4a8ca",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000956.jpg",
+  "sha256": "d4e5fd9e1c0ca44bc39b9bbe59abacf0058592ceaa49705c1fbdf3ae3c059799",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000974.jpg",
+  "sha256": "f913982e4c76ef7efb08971626ad5568c4aa5971919ab1449fff9bc54c6626ed",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000977.jpg",
+  "sha256": "ebe0594c3f6e53a70bd8bd8bfc3e8060b1ab8cf9570b79f4090ef6f3dfea31db",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000978.jpg",
+  "sha256": "247b18f0519a3e8894cb46bf52d391a9222d19b41f9953d96748ada289f2b52b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000982.jpg",
+  "sha256": "b913e14d601b79288174c6ba16d0a1471e8e80ade3c5134886ed1e5e5ac35b7e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000985.jpg",
+  "sha256": "edd002f142ed4a4db976c94ddb7ed2fc3c2d6b176552399fc81e41047b303817",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000986.jpg",
+  "sha256": "52055726050d0c1ebf8a3a93a379a79a65cee16a4747c9596bb2a1856d8745d8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000987.jpg",
+  "sha256": "f714aed90deb34628f54cb277ae47ae3bbf29e86022a4e5cccd6d20b2c57b9d1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000995.jpg",
+  "sha256": "d55c80b9ec7d7c5f7034a0f4cde8dc212c5120268f81aa89b4519408ee3e50cf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_000996.jpg",
+  "sha256": "19dd90c7bfcc4fa855b9d0c33e5f0e5015b4602fb2a26d91702c3839675a0786",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001005.jpg",
+  "sha256": "0f44c5be86379dbccfb0b6b617194d61d84ac947be2e8d54facc5f96a2d5c9c9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001015.jpg",
+  "sha256": "8877cc545065f0e01095dbe1854710bc2ba8b32c3168ec16d8774e36ace44d41",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001018.jpg",
+  "sha256": "284da32d578b2057412afae0619d3769caa701fdaa7271f0831ac75db53f56a6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001024.jpg",
+  "sha256": "2159f4a24684dcfed18351e70d5012466e3dcffba5ce0d6b69f75c9c844658fa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001039.jpg",
+  "sha256": "2b7457c4fda92f174872e8f9db8f6a21536dcc5647548a9b97ccf3caa24f4afa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001062.jpg",
+  "sha256": "6d04a22f72d128598c33b70cd3320cfbd64f81f73746d9c192848c4febe15dc1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001069.jpg",
+  "sha256": "f80ac84636accb9105b496cd8d140da2f3273597446eb0eb9cd2ba8e58304029",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001074.jpg",
+  "sha256": "731299780f31b2fa2aad32cf9183b31a02b8868e0dbdb84904445a862005a737",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001091.jpg",
+  "sha256": "25ad18485329ae1a9395f76f017edda4436f50edb22b1f64ca008008c6028655",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001095.jpg",
+  "sha256": "0ea8ebfa32fb6ca94ddc7d175098df27849dc7d5576eee195f8b32a7660f188e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001099.jpg",
+  "sha256": "f23c81b3be7ae5aa2f478645f37dd06d15840c8590604d4993bdc82bc3ae4033",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001109.jpg",
+  "sha256": "59644902aa77b3c28bb29f6fee91a3b3c6a9305106f6db6949eaa0ed3af3901c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001116.jpg",
+  "sha256": "c00fbd0074eec13f1f5da8646e7c69fc35b8172167cd15f2a2d04acb012b03cb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001117.jpg",
+  "sha256": "65e7fab460a358277bf9749cd06213d25c06e954880821dc24405c6ae6bfef43",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001118.jpg",
+  "sha256": "0d9c062fdbaa9f92377accf8ad72f2e5f2402b78efbb5a30156d9a0184c83a6b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001121.jpg",
+  "sha256": "f07c487cc8b0852e08611f9d83007bb6e0047ee741d170e17107ee60b0f52943",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001124.jpg",
+  "sha256": "3a4a31accd6d78011ea518e4855239320dc012ac45d0e79d2c020fa67363885b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001127.jpg",
+  "sha256": "c8c0fbab8454ab92640f7e67c083d632d6026e819388c523f5175587c5e4eb49",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001146.jpg",
+  "sha256": "d850d0378db1c8f861b8931877b2621fd8d76a4da6877ed4022d8679efdd66da",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001147.jpg",
+  "sha256": "c39056964f554d5528170a3c5c745b3ba44e63c33a0dd2e98c36e33b3ca1b903",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001159.jpg",
+  "sha256": "f25f358f6ac4d9077eaa0a71724e813f22ca47ee84243a07d1c8466b3ca1e491",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001163.jpg",
+  "sha256": "373384688d839f28b7dd4d484d6af5dfdc929c4938fd0dbfe58bc83f82b3db6a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001165.jpg",
+  "sha256": "37f91809e98e63220890be331c62b089bf27e45fb8c6e8930ddad1c5745fc509",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001169.jpg",
+  "sha256": "b03f749dc2377a0a3d207746efdd70c683162f56996d89dcc72f5175fcbe38da",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001177.jpg",
+  "sha256": "a7c4cc9fa1ac2d0b036ba2e25da3f8ba0dad886b5e743f5bebd45bf23f69d811",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001179.jpg",
+  "sha256": "fd32a3244ee2914d8db6e043aaa7fdcaed7c5afbedcd5b12c67e6bed1c645482",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001188.jpg",
+  "sha256": "1e1a189a0a39f316bb2f97ac89631b6805ad4813abbf7fb5c3e223450679c3b0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001191.jpg",
+  "sha256": "d42799c435af211e7831c89090ca33130652f30349863c7014276c2610a9dd62",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001192.jpg",
+  "sha256": "b52de9884c84d63077bca8f55774a228d2efb8b76d261f4191493016fc128413",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001193.jpg",
+  "sha256": "a2df73981834bcac459fd9b8296464e9740b9126eec564cc375e181bcd1d56de",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001203.jpg",
+  "sha256": "b99f16b1ecff57d1c5396340d9f2691af9c3d553d3d111ae65072f2e65472411",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001208.jpg",
+  "sha256": "1c8a5aaa00f018bddd6526fcfe5635860ee0224ca9e8dde5ad4bcf7d2ecf9bbe",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001209.jpg",
+  "sha256": "d962c928ac8c6dfc0ab2176d29c6e4ae6952b9ac8309b2f6e3f57ae5ccad5a09",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001210.jpg",
+  "sha256": "9c8abc44030166ada237d1c00e2a861e321093fe4446cfaffb6d89c3344c4c37",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001214.jpg",
+  "sha256": "85bdd68b5a492586b4bb31be289ba2bcd8e5005ebb727738c71297b319cf6ac0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001217.jpg",
+  "sha256": "690057954727853bd2cc1f366c405a199a50e94adb6c0575ba82bcb0751c109a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001218.jpg",
+  "sha256": "3c5fd88736405e4bf89071130bc335b92540ab915f565262fa1ae4d80f456453",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001227.jpg",
+  "sha256": "e6a3b3926d203cd3e65659aa8060bbb0918f719ad2744abb3bdfc6f7403b1a40",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001232.jpg",
+  "sha256": "d274ec0d60ef4d74ccb3d7095be27b1b78a052ba70c1ad0d63c86abccddb0fc0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001236.jpg",
+  "sha256": "706fff48b6672e19d7b5ed1ab3de3733f42a64ba439cb84be481f69b11930cc6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001238.jpg",
+  "sha256": "6825a57b1a8f61398c7410144e8d1de1759215789bad31a3cad036ee9eaab5fc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001244.jpg",
+  "sha256": "11a3df5b28b1bd722dd0d4c2790971825c30c1e538a415a8b859d70b5bac93f2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001254.jpg",
+  "sha256": "2d65920a8fc3c225512f3f2958ea3d09c793816938c2d6dbf1987cb141b11c59",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001261.jpg",
+  "sha256": "6f9742727131b0452dd68a528f6e53819db3d7d1783ed3e0322f53c5ae859d9f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001293.jpg",
+  "sha256": "07ab8237445b7bd1c2b1bb2bc2c7993ce5ee4dded3810ddb5d70f7cc786094bf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001302.jpg",
+  "sha256": "c5cac596505a523a2a7a67cfe216d5d9925727bc169302bf7f1930d1812015d8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001303.jpg",
+  "sha256": "e8f14fc5706110ea9749c19283e676dcc3d92eac259621cb9be97aada93719d8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001305.jpg",
+  "sha256": "3b52a2bf311576812fa785db6de8c9adf4a14aa46fa7452d2fd6f867fc6e8209",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001306.jpg",
+  "sha256": "4047da4dfa2c0affd3801bcd22da7af21201696d1d9cea6554c0b9e27803f518",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001309.jpg",
+  "sha256": "bde0a9dd29f025e0e6603c92c7185fe21d4d7c1cf863925ff56f1d5b1d53ceed",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001313.jpg",
+  "sha256": "1f402c13d04dcd894489eb1e968d36517dbca3aae496f4e30ab70c938b697e16",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001318.jpg",
+  "sha256": "36df3e72d3aac9493d87355a04b703795862f1090795aa446cb63431a16fea96",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001344.jpg",
+  "sha256": "a214c466c24451016978531aa635829e5e38baf23dec7f8e0cd9a1c0278f5dc2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001356.jpg",
+  "sha256": "734851a4b3161557200ebff5f4748bf464bb450d8eb817d381c89881eca62022",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001378.jpg",
+  "sha256": "e26e19a60e282227e6200bc6c3d9296169df54162d7e1c3ba6cd40c6ecc1bab0",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001379.jpg",
+  "sha256": "d42aa19f427294aca7aa6b96dfc76d01b5913c0a2bb5e2589f528b4d45fbadb6",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001380.jpg",
+  "sha256": "266d4201c0914c0bf3498a07b7516b75e6375fa2e9f99cd18c690a325f33d281",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001384.jpg",
+  "sha256": "778823b8d918b2efd146b5f8b2684564161c0cfde0504f6c2f70bde00d6ab08a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001388.jpg",
+  "sha256": "8e1460d3e3ed5789b755fb448732e2e198b1457a297b54db5db154d01bd48803",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001397.jpg",
+  "sha256": "95f62ac4da296a0c3c8406d38d1c8b4197c6eb3e22ab542e131c5cea7959c7af",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001398.jpg",
+  "sha256": "83931276d27104d8db331457e8bc81df92a2f7dfca261eb76da8768f39d410cf",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001405.jpg",
+  "sha256": "4db82c5a5303dbdd1a9bac01fe4302522832bb884bead6ade4a2af41d0700285",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001417.jpg",
+  "sha256": "5b349d33f65e8f90af152ba707adbe4a79ffe2812842bae55f359e124a327990",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001425.jpg",
+  "sha256": "3420f58a2ca02f7bfa6a11dd8801959ff915c7709af44608c31dba8613da7a11",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001432.jpg",
+  "sha256": "0733c3f4f4a6ab01942c78f66cd79486a6d8f883fb1837abf30f90752bc53d7f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001433.jpg",
+  "sha256": "58a975a66fb4b3455fc7b396a31171800184ddf6ba540b7d00203cb0468b8c01",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001434.jpg",
+  "sha256": "96052c6692089c46a5b9c21ac05af7d499c1e368b240aae303bc4a1320bed043",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001438.jpg",
+  "sha256": "cfd836775a8f017dc3e0cfdd975d9af6c38ff8947ba20d66f26588c2b871e864",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001439.jpg",
+  "sha256": "a4f7d2b3d777d8d43671a5d85ab6ed3605e4ee67d171945238f8b99cbc3016b3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001446.jpg",
+  "sha256": "199b727cf0306f645de77f00e15db5e664696159cc2a95d491f2d6cf80f41590",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001461.jpg",
+  "sha256": "56811681a21dbce700a8395b6336dea2ead8242e036f662fb2e48f72cbe99608",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001463.jpg",
+  "sha256": "cb1f4ad01607ceb592af919d7baf45b0e7db47fd7109230127922b33d56a6e7e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001475.jpg",
+  "sha256": "81b21db84cb54f7a003b74ebfda4e76df51b74a7f52b2db3a3591acb2470db3d",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001484.jpg",
+  "sha256": "09e1f7845a74a502688523b7bd59a36d7629b451b7c41ebf3316c0d276a7efe1",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001498.jpg",
+  "sha256": "8f4e5a807fc36c1a70d83b8507ff9c88fbf82d9d4eb1bb4dbee8aab0d22e3f70",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001500.jpg",
+  "sha256": "cbf9d74fdf8bb67811ac13df9c0f46a3fc6d8148745e0cae63f147696a596068",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001504.jpg",
+  "sha256": "0ef18b4aa0a6929cb1d8c6bb4c9ebdc82a0bcaa625b0f483370019c60f89a190",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001509.jpg",
+  "sha256": "02a968be0d987ea575caa814dd79904b8d2405c9c40dbccff434abbc030325e5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001517.jpg",
+  "sha256": "82b81eca516c76b6130fe8e5e4b8c09b82f45172233040f8d398bb833ab6c394",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001520.jpg",
+  "sha256": "f57ee035f4ad7faa4f49b99ea7fd58d60db2e2399a79ef3e8a81b013a8fd2551",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001522.jpg",
+  "sha256": "292f028e16aed3389ec6f9ba2cc64f478dafee8339340e964f96b0972e9b653f",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001527.jpg",
+  "sha256": "e254f150663cce9f67e0fc136da9c6db8c913bd0bf427b28f3221d342b784f8c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001530.jpg",
+  "sha256": "fd108f1170787cb542aea04c86d31420fa285d714431a92c6b71719b28ecb6c7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001534.jpg",
+  "sha256": "4ecf1256b2090b79b06dd76177bf75144f442d78b11e1b01c98a661b6e6b2fae",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001540.jpg",
+  "sha256": "ad348d080c4c89c4bb3fa5a4b42103515b94125b9dd7345c181ecf48e0fb39be",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001545.jpg",
+  "sha256": "e28ea850f89618c1e5da1a6bf878d6f78151cfa2442a4760aae844dab4b590b2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001548.jpg",
+  "sha256": "db4423ea3e0d864a7d94675a562566fbcaab8a2a9235785966d7bb842981941a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001553.jpg",
+  "sha256": "67164e90e3dd39e78b169faf94699db9fb944d4be7b2fb1ce3ed231e24d4f084",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001578.jpg",
+  "sha256": "03fa4defa94f6525e9ca92e88c2e8fec68c54c7d307d295cd75c99e20e720df4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001609.jpg",
+  "sha256": "230f5b812d5724e7797063c0468bd903b5a771efac1a91cd62cd8911f36fd8fc",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001619.jpg",
+  "sha256": "ab0d74005878323a979a083606a23fa8b4293c3b8e83ee9584c1cbac120b80db",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001623.jpg",
+  "sha256": "bb851abbf14e9b603e559da637e6ef6a8b5d595243e1fc550155f511921d5f89",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001627.jpg",
+  "sha256": "ef0b3ca44c07115e9c3aabd452a6144f998df9b2a36458b8b415cbb7efa7a872",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001636.jpg",
+  "sha256": "c3f090a7c9cbdc4902ca244465a37611e303c88ec6d7c9a9b5fdd5a7d802679b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001639.jpg",
+  "sha256": "0f8177e803137bf74d853938a7597d12e40c4e524491e6aaec235ec0f9d207e8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001650.jpg",
+  "sha256": "ed860e913c28e54feb90f457bafa44ce371bdc39c2cdc2885d9b72b4878f6d0c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001657.jpg",
+  "sha256": "6304c74559c8258044f45a90f8bf325b1e42de5771b822d9bdc04733d55b3cd5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001660.jpg",
+  "sha256": "b3a718ad58b99e78847d8f3546cf9ad4434f7a8e60ce1455f6c632e75981b5fb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001681.jpg",
+  "sha256": "9086f229f4178a5642eeb63aca825308cb5065357ad80cb7d0efca4172e44263",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001692.jpg",
+  "sha256": "7aec40dacf21e6e8641c5e5442bfb6f43ba19b494950f7c45546c32cf94f8310",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001696.jpg",
+  "sha256": "c4bc3d336a7882e42da799f61d6029ac222a75b1efc990d7a94e19b5af69ce03",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001700.jpg",
+  "sha256": "f07be7c10e9f9871b03935b757a2f639fa305361e97e43f9178b813fabe5a4b4",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001705.jpg",
+  "sha256": "197d56112bc65441dd76060b510c539020afc1642ecd544217c642d611dbade9",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001719.jpg",
+  "sha256": "ca4e895a49e60950515204563936c4fe4d87480036a665216f5d7cedf32a24bb",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001720.jpg",
+  "sha256": "535549ae73fc16cd8220e5bdb78712b8e2abf6f4cbf57a76a6c47b5a440a5f58",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001727.jpg",
+  "sha256": "2c671fe7206048e9173d6b320ea11beb2e1998edbc3424aad18eec9034474db2",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001742.jpg",
+  "sha256": "2e7ddddcf2a8d700c062cb2e8fbbb16a2d9717942cf36867f274acfa35580097",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001745.jpg",
+  "sha256": "7f9b90ddf85b4fba1535bc635fe33a37fc67a1b354dcac19466cc04bd7c3b282",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001751.jpg",
+  "sha256": "241647fec25bc60774de4975784fc3e5dc887c88acfd9d0f92fa164a37cdb0f5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001764.jpg",
+  "sha256": "fccb3be8905c323f95a5b9aa0470a6c21e20c836f85f6bf73be6f2d113c57299",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001767.jpg",
+  "sha256": "e7e12e6ad6ee0d89180b1061a5210deb1ec672f53b52e2c2d6da50f786d35813",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001768.jpg",
+  "sha256": "70ffcba56d3dd611491700f9457898d5ec09386afe62a1630529551159915ba7",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001798.jpg",
+  "sha256": "d605a2259c4e6f5c847c56415a34c2bca63438995a538125d4d0958e28fa9208",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001801.jpg",
+  "sha256": "0f421407b70ca44707258103f226ed9f1d020c158ef145d1490ecec30acdcf8a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001805.jpg",
+  "sha256": "0e1b3faea6e99f8791ec15aa0eefc58d27948299a03bff0ba9521da363b9b2f8",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001813.jpg",
+  "sha256": "6bf62d3589eb07513acf24fdc7509ff0ada8667afee56c91ba8dbc0828692a60",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001818.jpg",
+  "sha256": "040a725f8767cfe7d76a288c05f1d76bed1f29546374035bce0844583073a8e5",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001829.jpg",
+  "sha256": "25e0b1bd6acd75df68b290e9a139e8f181ca9a706266a9caa99331f71ecc7687",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001840.jpg",
+  "sha256": "c4b8f69453baf5db571a26ed6eba78cefe49a3ac11c60d1b7548922e28ff15dd",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001852.jpg",
+  "sha256": "8fdf0b01710da84456bef5a7e351f7dc5d62b4243b59f9533924fbab4d789f78",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001864.jpg",
+  "sha256": "f24d24d34a4113f88d0ee61219fecb153455ac304ab38a3d1d1837f258ea7ad3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001865.jpg",
+  "sha256": "028dd305a61a0819a4b69aa15973a0107bd3d81636198921d18d76743dbce43b",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001872.jpg",
+  "sha256": "849e1688956588bf8b7c9c41b230d95a4bf32ce28950eb2fbddc2419085dd8b3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001891.jpg",
+  "sha256": "ab3222d99ed966960bee99963fca2d8e59e7b01cb349cffa81f90deeae53db63",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001907.jpg",
+  "sha256": "f3488b603d4a1e4f186e153a6ef9084ddc634327d18bb25d1d72deafc17ea83a",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001921.jpg",
+  "sha256": "7d45a86b376d0f0cb8aaf33d34a7fce5e50432aade74bb9241e9b67b841e5093",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001929.jpg",
+  "sha256": "664b66d5f7ab29173cd31993d25a9f6e81a07e7bc767e9f98e9041056e551c7e",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001936.jpg",
+  "sha256": "8d48d9e44844d9c0f13678156b56af8f0ef9a89f9b9cd345566faff9c85a119c",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001940.jpg",
+  "sha256": "417e57cd1add89ab211c3fd09f2e1769c55f047cdb027f30c46d37754e2bb4aa",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001942.jpg",
+  "sha256": "5f78fe33e185dd73b470a60d095cabdd984607a2dab40f2304b20ef650bc0368",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ },
+ {
+  "file": "data/images/test/shard_000/China_MotorBike_001971.jpg",
+  "sha256": "de516468301a6ee28813de923d0e988a91ef368e374581901b39e1821198a5d3",
+  "size": [
+   512,
+   512
+  ],
+  "pits": []
+ }
+]

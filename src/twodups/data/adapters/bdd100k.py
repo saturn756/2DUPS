@@ -18,8 +18,10 @@ class BDD100KAdapter:
     def __init__(self, manifest: DatasetManifest, root: str | Path) -> None:
         self.loader = BDD100KVideoLoader(manifest, root=root)
 
-    def iter_sample(self, sample_id: str, *, max_frames: int | None = None) -> Iterator[LoadedFrame]:
-        yield from self.loader.iter_sample(sample_id, max_frames=max_frames)
+    def iter_sample(self, sample_id: str, *, max_frames: int | None = None,
+                    attach_annotations: bool = True) -> Iterator[LoadedFrame]:
+        yield from self.loader.iter_sample(sample_id, max_frames=max_frames,
+                                           attach_annotations=attach_annotations)
 
     def validate(self, manifest: DatasetManifest) -> list[str]:
         return [] if manifest.source == "BDD100K" else ["manifest source is not BDD100K"]
